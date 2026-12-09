@@ -212,6 +212,31 @@ def find_tv(names):
             print("TradingView", name, "nicht gefunden, versucht:", seen, file=sys.stderr)
     return out
 
+
+CBOE = {"105068053@CBOE": "VVIX", "322592334@CBOE": "VIX9D", "47511905@CBOE": "VIX3M", "13455763@CBOE": "VIX"}
+
+def cboe(name):
+    """Offizielle, verzögerte CBOE-Daten (Schnellabfrage, sonst Tages-CSV)."""
+    try:
+        d = get("https://cdn.cboe.com/api/global/delayed_quotes/quotes/_%s.json" % name)["data"]
+        pr, ch = float(d["current_price"]), float(d.get("price_change") or 0)
+        if pr > 0:
+            return mkq(pr, ch)
+    except Exception as e:
+        print("CBOE", name, "Schnellabfrage fehlgeschlagen:", e, file=sys.stderr)
+    req = urllib.request.Request("https://cdn.cboe.com/api/global/us_indices/daily_prices/%s_History.csv" % name, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = [x for x in csv.reader(io.StringIO(r.read().decode("utf-8", "replace"))) if x]
+    vals = []
+    for x in rows[1:]:
+        try:
+            vals.append(float(x[-1]))
+        except ValueError:
+            pass
+    if len(vals) < 2:
+        raise ValueError("keine Daten")
+    return mkq(vals[-1], vals[-1] - vals[-2])
+
 def quotes():
     out = {}
     # 1) TradingView, eine Abfrage für alles
@@ -232,6 +257,15 @@ def quotes():
                 out[cid] = mkq(pr, ch)
         except Exception as e:
             print("TradingView-Suche fehlgeschlagen:", e, file=sys.stderr)
+    # 1c) CBOE selbst für die Volatilitäts-Indizes
+    for cid, name in CBOE.items():
+        if cid in out:
+            continue
+        try:
+            out[cid] = cboe(name)
+            print("CBOE", name, "ok")
+        except Exception as e:
+            print("CBOE", name, "fehlgeschlagen:", e, file=sys.stderr)
     # 2) Stooq für Fehlendes
     for cid, sym in STQ.items():
         if cid in out:
