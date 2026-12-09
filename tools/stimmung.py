@@ -303,6 +303,23 @@ def mmfi():
         print("MMFI eoddata fehlgeschlagen:", e, file=sys.stderr)
     return None
 
+
+def mmfi_hist():
+    """Letzte Tagesschlusskurse des MMFI von eoddata -> {YYYY-MM-DD: wert}"""
+    req = urllib.request.Request("https://eoddata.com/stockquote/INDEX/MMFI.htm", headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        txt = re.sub(r"<[^>]+>", " ", r.read().decode("utf-8", "replace"))
+    out = {}
+    for m in re.finditer(r"(\d{1,2} [A-Z][a-z]{2} \d{2})\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", txt):
+        try:
+            d = datetime.datetime.strptime(m.group(1), "%d %b %y").strftime("%Y-%m-%d")
+            op, cl = float(m.group(2)), float(m.group(5))
+        except ValueError:
+            continue
+        if op > 0 and 0 < cl <= 100:
+            out[d] = round(cl, 2)
+    return out
+
 if __name__ == "__main__":
     try:
         with open(OUT, encoding="utf-8") as f:
@@ -327,9 +344,17 @@ if __name__ == "__main__":
         print("Kurse fehlgeschlagen:", e, file=sys.stderr)
     try:
         mv = mmfi()
+        hist = {r[0]: r[1] for r in data.get("mmfi_hist", [])}
+        try:
+            hist.update(mmfi_hist())
+        except Exception as e:
+            print("MMFI-Verlauf fehlgeschlagen:", e, file=sys.stderr)
         if mv is not None:
             data["mmfi"] = mv
+            hist[datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")] = mv
             changed = True
+        if hist:
+            data["mmfi_hist"] = [[d, hist[d]] for d in sorted(hist)][-250:]
     except Exception as e:
         print("MMFI fehlgeschlagen:", e, file=sys.stderr)
     if not changed:
