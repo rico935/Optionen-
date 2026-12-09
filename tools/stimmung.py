@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Holt Fear & Greed und Put/Call von CNN, den Bitcoin-Kurs, Marktkurse (Yahoo Finance) und MMFI (TradingView) und schreibt data/stimmung.json.
 Läuft in GitHub Actions. Bei Fehlern bleiben die alten Werte erhalten."""
-import json, sys, urllib.request, datetime, os
+import json, sys, urllib.request, datetime, os, time, csv, io
 
 URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "stimmung.json")
@@ -95,18 +95,102 @@ def yahoo(sym):
             }
         except Exception as e:
             last_err = e
+            time.sleep(1.5)
     print("Yahoo", sym, "fehlgeschlagen:", last_err, file=sys.stderr)
     return None
 
+# TradingView-Symbole (eine einzige Sammelabfrage, kaum Sperren)
+TV = {
+    "416904@CBOE": "SP:SPX", "320227571@SMART": "NASDAQ:QQQ", "9579970@SMART": "AMEX:IWM",
+    "13455763@CBOE": "CBOE:VIX", "105068053@CBOE": "CBOE:VVIX", "825711@EUREX": "XETR:DAX",
+    "51529211@SMART": "AMEX:GLD", "39039301@SMART": "AMEX:SLV", "418893644@SMART": "AMEX:USO",
+    "319355766@SMART": "AMEX:UUP", "416921@CBOE": "TVC:US10Y", "73128548@SMART": "AMEX:DIA",
+    "4356500@EUREX": "TVC:SX5E", "677037673@SMART": "NASDAQ:IBIT",
+    "322592334@CBOE": "CBOE:VIX9D", "47511905@CBOE": "CBOE:VIX3M",
+}
+
+def post(url, body):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
+        "User-Agent": UA, "Content-Type": "application/json", "Accept": "application/json",
+        "Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+def tv_scan(extra=()):
+    """Gibt {tv-symbol: (kurs, abs-änderung)} zurück."""
+    tick = list(TV.values()) + list(extra)
+    j = post("https://scanner.tradingview.com/global/scan",
+             {"symbols": {"tickers": tick}, "columns": ["close", "change_abs", "change"]})
+    out = {}
+    for row in j.get("data", []):
+        d = row.get("d") or []
+        if len(d) >= 2 and d[0] is not None:
+            out[row["s"]] = (float(d[0]), float(d[1] or 0))
+    return out
+
+def mkq(price, ch, ts=0, tnx=False):
+    if tnx and price < 20:
+        price, ch = price * 10, ch * 10
+    prev = price - ch
+    return {
+        "last": {"price": round(price, 4), "ts": ts},
+        "change": {"change": round(ch, 4), "change_pct": round(ch / prev * 100, 2) if prev else None},
+        "prior_close": {"price": round(prev, 4)},
+        "top-status": {"status": "DELAYED"},
+    }
+
+STQ = {"416904@CBOE": "^spx", "320227571@SMART": "qqq.us", "9579970@SMART": "iwm.us",
+       "13455763@CBOE": "^vix", "825711@EUREX": "^dax", "51529211@SMART": "gld.us",
+       "39039301@SMART": "slv.us", "418893644@SMART": "uso.us", "319355766@SMART": "uup.us",
+       "73128548@SMART": "dia.us", "677037673@SMART": "ibit.us"}
+
+def stooq(sym):
+    req = urllib.request.Request("https://stooq.com/q/d/l/?s=%s&i=d" % urllib.request.quote(sym, safe="^."), headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = list(csv.DictReader(io.StringIO(r.read().decode("utf-8", "replace"))))
+    rows = [x for x in rows if x.get("Close") not in (None, "", "null")]
+    if len(rows) < 2:
+        raise ValueError("keine Daten")
+    return mkq(float(rows[-1]["Close"]), float(rows[-1]["Close"]) - float(rows[-2]["Close"]))
+
 def quotes():
     out = {}
+    # 1) TradingView, eine Abfrage für alles
+    try:
+        t = tv_scan()
+        for cid, sym in TV.items():
+            if sym in t:
+                out[cid] = mkq(t[sym][0], t[sym][1], tnx=(cid == "416921@CBOE"))
+        print("TradingView-Kurse:", len(out), "von", len(TV))
+    except Exception as e:
+        print("TradingView-Kurse fehlgeschlagen:", e, file=sys.stderr)
+    # 2) Stooq für Fehlendes
+    for cid, sym in STQ.items():
+        if cid in out:
+            continue
+        try:
+            out[cid] = stooq(sym)
+        except Exception as e:
+            print("Stooq", sym, "fehlgeschlagen:", e, file=sys.stderr)
+    # 3) Yahoo nur für den Rest
     for cid, sym in SYMS.items():
+        if cid in out:
+            continue
         q = yahoo(sym)
         if q:
             out[cid] = q
     return out
 
 def mmfi():
+    try:
+        j = post("https://scanner.tradingview.com/global/scan",
+                 {"symbols": {"tickers": ["INDEX:MMFI", "SP:MMFI", "AMEX:MMFI"]}, "columns": ["close"]})
+        for row in j.get("data", []):
+            v = num((row.get("d") or [None])[0], 1)
+            if v is not None and 0 <= v <= 100:
+                return v
+    except Exception as e:
+        print("MMFI-Sammelabfrage fehlgeschlagen:", e, file=sys.stderr)
     for sym in ("INDEX:MMFI", "INDEX:S5FI", "AMEX:MMFI"):
         try:
             j = get("https://scanner.tradingview.com/symbol?symbol=%s&fields=close&no_404=true" % urllib.request.quote(sym, safe=""))
