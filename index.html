@@ -1,9 +1,10 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Optionsstrategien – Screener & Nachschlagewerk</title>
+<title>Optionsstrategien – Screener &amp; Nachschlagewerk</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef2f4;--surface:#fff;--ink:#14232b;--muted:#5a6c75;--line:#cfd9de;--accent:#1f6f8b;--accent-ink:#fff;--gain:#2e7d4f;--loss:#b0413e;
@@ -190,6 +191,8 @@ dt{color:var(--muted)}dd{margin:0}
 .mgrid .mc:last-child:nth-child(odd){grid-column:1/-1}
 .mc{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px;min-width:0}
 .mc.up{border-left-color:var(--gain)}.mc.dn{border-left-color:var(--loss)}
+#tab-m .mc.up{background:rgba(46,160,90,.16);background:color-mix(in srgb,var(--gain) 16%,var(--surface));border-color:var(--gain);border-left-color:var(--gain)}
+#tab-m .mc.dn{background:rgba(220,70,70,.16);background:color-mix(in srgb,var(--loss) 16%,var(--surface));border-color:var(--loss);border-left-color:var(--loss)}
 .mc h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em}
 .mc h4 small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
 .mp{font-size:22px;font-weight:600;line-height:1.2}
@@ -200,6 +203,8 @@ dt{color:var(--muted)}dd{margin:0}
 .tabs button[data-t="m"][aria-pressed="true"]{border-bottom-color:var(--accent);color:var(--accent)}
 .dpos{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}
 .dpos.up{border-left-color:var(--gain)}.dpos.dn{border-left-color:var(--loss)}
+#tab-d .mc.up,.dpos.up{background:rgba(46,160,90,.16);background:color-mix(in srgb,var(--gain) 16%,var(--surface));border-color:var(--gain);border-left-color:var(--gain)}
+#tab-d .mc.dn,.dpos.dn{background:rgba(220,70,70,.16);background:color-mix(in srgb,var(--loss) 16%,var(--surface));border-color:var(--loss);border-left-color:var(--loss)}
 .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:17px}
 .dx{font-size:13px;font-weight:600;color:var(--blue);margin:10px 0 2px}
 .dr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0;border-top:1px solid var(--line)}
@@ -252,17 +257,34 @@ main{max-width:1180px;padding:28px 28px 64px}
 #gl-pop p{margin:0;color:var(--ink)}
 .ib{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:50%;font-size:11px;font-style:italic;font-weight:600;color:var(--muted);cursor:pointer;margin-left:4px;vertical-align:middle;letter-spacing:0;text-transform:none}
 .ib:hover,.ib:focus-visible{color:var(--accent);border-color:var(--accent)}
+.mc{position:relative}.mc h4{padding-right:28px}.mc .ib{position:absolute;top:10px;right:10px;margin:0}
+.rsk h4 .ib,h3 .ib{float:right;margin-top:-1px}
 .sck{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sck b.up{color:var(--gain)}.sck b.dn{color:var(--loss)}
 .sin{width:100%;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.tabs button[data-t="b"]{--c:var(--gain)}.tabs button[data-t="b"][aria-pressed="true"]{border-bottom-color:var(--gain);color:var(--gain)}
+.swb{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line);padding-top:max(8px,env(safe-area-inset-top,0px))}
+.swb button{font:inherit;font-size:15px;font-weight:600;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.swb button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.swb .sp{flex:1}.swb .th2{padding:8px 12px;font-weight:400}
+#futw{height:calc(100vh - 58px);height:calc(100dvh - 58px)}#futw iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.tpn{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}.tpn a{color:var(--accent);text-decoration:none}.tpn small{display:block;color:var(--muted);font-size:12px}
+.tpi{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);padding:12px 14px;margin:10px 0}.tpi h4{margin:0 0 4px;font-size:16px}.tpi p{margin:4px 0;font-size:14.5px;line-height:1.45}.tpi .tg{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:0 6px 4px 0}
+.tpi.w{border-left-color:var(--amber)}.tpi.s{border-left-color:var(--gain)}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.tpl div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);font-size:14px}.tpl b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.tpst{padding:8px 12px;border-radius:10px;border:1px solid var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--bg));font-size:14px;margin:8px 0}
+.dci{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:10px;background:var(--surface);padding:10px 14px;margin:10px 0}.dci h4{margin:0 0 4px;font-size:16px}.dci p{margin:4px 0;font-size:14.5px;line-height:1.45}.dci.r{border-left-color:var(--loss)}.dci.g{border-left-color:var(--amber)}.dci.v{border-left-color:var(--gain)}
+.dsub{display:flex;gap:6px;margin:4px 0 12px}.dsub button{font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.dsub button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 </style>
 </head>
 <body>
-<main>
+<div class="swb"><button id="swo" aria-pressed="true">Optionen</button><button id="swf" aria-pressed="false">Futures</button><span class="sp"></span><button class="th2" id="swt" aria-label="Hell / Dunkel">&#9680;</button></div>
+<div id="futw" hidden></div>
+<main id="optmain">
 <div class="head"><h1>Optionsstrategien</h1><button id="theme" aria-label="Zwischen hellem und dunklem Design wechseln">Hell / Dunkel</button></div>
 <p class="lead">Wähle dein Marktumfeld und sieh, welche Strategien dazu passen. Tippe eine Strategie an, um Aufbau, Risiko und Break-even zu lesen.</p>
 
-<div class="tabs"><button aria-pressed="true" data-t="m">Marktübersicht</button><button aria-pressed="false" data-t="d">Depot</button><button aria-pressed="false" data-t="o">Roll-Rechner</button><button aria-pressed="false" data-t="s">Strategien</button><button aria-pressed="false" data-t="h">Hedging-Anleitung</button><button aria-pressed="false" data-t="e">Expected Move</button><button aria-pressed="false" data-t="c">Entscheidungs-Check</button><button aria-pressed="false" data-t="r">Regelwerke</button><button aria-pressed="false" data-t="k">KI-Assistent</button></div>
+<div class="tabs"><button aria-pressed="false" data-t="t">Tagesplan</button><button aria-pressed="true" data-t="m">Marktübersicht</button><button aria-pressed="false" data-t="d">Depot</button><button aria-pressed="false" data-t="o">Roll-Rechner</button><button aria-pressed="false" data-t="s">Strategien</button><button aria-pressed="false" data-t="h">Hedging-Anleitung</button><button aria-pressed="false" data-t="e">Expected Move</button><button aria-pressed="false" data-t="c">Entscheidungs-Check</button><button aria-pressed="false" data-t="r">Regelwerke</button><button aria-pressed="false" data-t="b">Backtest</button><button aria-pressed="false" data-t="k">KI-Assistent</button></div>
 <div id="tab-s">
 <fieldset><legend>Kategorie</legend><div class="chips" data-f="cat">
 <button aria-pressed="true" data-v="">Alle</button><button aria-pressed="false" data-v="bb">Brot und Butter</button><button aria-pressed="false" data-v="earn">Earnings</button><button aria-pressed="false" data-v="hedge">Absicherung</button><button aria-pressed="false" data-v="adv">Fortgeschritten</button><button aria-pressed="false" data-v="0dte">0DTE (SPX)</button><button aria-pressed="false" data-v="gz">Golden Zone</button></div></fieldset>
@@ -355,11 +377,12 @@ main{max-width:1180px;padding:28px 28px 64px}
 <label>Implizite Volatilität in % (am Geld, für den gewünschten Verfall)<input id="ev" type="number" inputmode="decimal"></label>
 <label>Tage bis Verfall (Kalendertage)<input id="et" type="number" inputmode="decimal" value="30"></label>
 <label>Alternativ: Preis des ATM-Straddles (optional)<input id="ep" type="number" inputmode="decimal"></label>
-<button class="link" id="esave">Werte für dieses Symbol merken</button>
+<button class="link" id="elive">Live-Werte von IBKR holen</button> <button class="link" id="esave">Werte für dieses Symbol merken</button>
+<p class="hint" id="elst"></p>
 <svg class="ch" id="ech" viewBox="0 0 320 150" role="img" aria-label="Verteilung mit 1σ- und 2σ-Bereich"></svg>
 <p id="er"></p>
 </div>
-<p>Die Seite kann Kurs und IV nicht selbst abrufen, weil eine veröffentlichte Seite keine Live-Daten laden kann. Du liest beide Werte bei deinem Broker ab. Gemerkte Werte pro Symbol bleiben nur in diesem Browser gespeichert und können veraltet sein.</p>
+<p>Der Knopf „Live-Werte von IBKR holen“ trägt Kurs und die 30-Tage-IV des Symbols ein. Das geht nur über den Claude-Link mit verbundenem IBKR. Auf einer eigenen Domain trägst du die Werte selbst ein. Für einen anderen Verfall als 30 Tage passt du die IV an. Gemerkte Werte pro Symbol bleiben nur in diesem Browser gespeichert und können veraltet sein.</p>
 <h2>So gehst du vor</h2>
 <ol>
 <li><b>Optionskette öffnen</b> und den Verfall wählen. Bei Earnings muss er nach dem Termin liegen.</li>
@@ -413,6 +436,17 @@ main{max-width:1180px;padding:28px 28px 64px}
 <textarea id="kin" rows="3" placeholder="Deine Frage ..." aria-label="Frage an den KI-Assistenten"></textarea>
 <div class="krow"><button class="btn" id="ksendb">Senden</button><button class="link" id="kclr">Neues Gespräch</button></div>
 </div>
+<div id="tab-t" class="guide" hidden>
+<p>Tagesübersicht: Marktlage, Nachrichten, Termine und Trade-Ideen. Nachrichten und Ideen werden von Claude zusammengestellt (Stand siehe unten), die Live-Werte kommen aus der Marktübersicht.</p>
+<div id="tpst"></div><div class="krow"><button class="btn" id="tpbtn">Tagesplan aktualisieren</button><span class="hint" id="tpmsg" style="margin:0"></span></div>
+<div class="tpl" id="tplive"></div>
+<h3 class="rw-sec">Marktlage</h3><div id="tplage"></div>
+<h3 class="rw-sec" style="margin-top:22px">Termine heute und diese Woche</h3><div id="tpterm"></div>
+<h3 class="rw-sec" style="margin-top:22px">Nachrichten</h3><div id="tpnews"></div>
+<h3 class="rw-sec" style="margin-top:22px">Tages-Ideen (kurze Laufzeit)</h3><div id="tpday"></div>
+<h3 class="rw-sec" style="margin-top:22px">Swing-Ideen (30 bis 45 Tage)</h3><div id="tpswing"></div>
+<p class="hint">Alle Ideen sind Vorschläge zum Prüfen, keine Anlageberatung. Strikes, Prämien und Margin vor dem Trade selbst im Broker prüfen. Quellen: Marktberichte vom Morgen des Handelstags, Zahlen können sich im Tagesverlauf ändern.</p>
+</div>
 <div id="tab-m" class="guide" hidden>
 <p>Live-Kurse von SPX, QQQ, IWM, VIX, VVIX und DAX aus deinem verbundenen IBKR-Zugang. Die Seite ruft nur Marktdaten ab, keine Konto-, Positions- oder Orderdaten. Beim ersten Mal fragt Claude dich um Erlaubnis.</p>
 <div class="krow"><button class="btn" id="mbtn">Aktualisieren</button><label class="ck" style="margin:0"><input type="checkbox" id="mauto">Alle 60 Sekunden</label></div>
@@ -422,7 +456,7 @@ main{max-width:1180px;padding:28px 28px 64px}
 <p id="mst" class="hint"></p>
 <p class="hint">Je nach deinem Marktdaten-Abo sind die Kurse in Echtzeit, verzögert oder der letzte Schlusskurs. Die Anzeige steht bei jeder Karte. Keine Anlageberatung.</p>
 </div>
-<div id="tab-d" class="guide" hidden>
+<div id="tab-d" class="guide" hidden><div class="dsub" id="dsub"><button data-s="p" aria-pressed="true">Positionen</button><button data-s="c" aria-pressed="false">Depot-Check</button></div>
 <p>Deine offenen Positionen aus IBKR, gruppiert nach Basiswert, mit Strukturen wie Bull Put Spread oder Iron Condor. Die Seite liest nur Positionen, Margin-Kennzahlen und Greeks, ändert nichts und speichert nichts. Das Depot sehen nur Personen, die selbst IBKR in Claude verbunden haben, und dann ihr eigenes.</p>
 <div class="krow"><button class="btn" id="dbtn">Aktualisieren</button></div>
 <div id="dmarg"></div>
@@ -431,6 +465,15 @@ main{max-width:1180px;padding:28px 28px 64px}
 <div id="dlist" style="margin-top:12px"></div>
 <p id="dst" class="hint"></p>
 <p class="hint">Alle Werte sind unrealisiert und kommen von IBKR. Die Erkennung der Strukturen ist eine Näherung und kann bei ungewöhnlichen Kombinationen danebenliegen. Keine Anlageberatung.</p>
+<div id="dcw" hidden>
+<p>Claude sieht sich dein IBKR-Depot an und schreibt eine Einschätzung: Auffälligkeiten, Risiken und ob die Positionen zu deinen Regeln passen (Delta 0,10 bis 0,20, Gewinn bei 50 %, Rolltermin bei 21 Tagen). Läuft automatisch werktags nach US-Börsenschluss (ca. 22:40 Uhr) oder per Knopf.</p>
+<div id="dcst"></div>
+<div class="krow"><button class="btn" id="dcbtn">Depot jetzt prüfen</button><span class="hint" id="dcmsg" style="margin:0"></span></div>
+<h3 class="rw-sec">Gesamteinschätzung</h3><div id="dczus"></div>
+<h3 class="rw-sec" style="margin-top:22px">Auffälligkeiten</h3><div id="dcpts"></div>
+<h3 class="rw-sec" style="margin-top:22px">Passt das Depot zu deinen Regeln?</h3><div id="dcreg"></div>
+<p class="hint">Nur Hinweise zum Prüfen, keine Anlageberatung. Die Auswertung liest nur Positionen und Kontodaten, es werden keine Orders angelegt.</p>
+</div>
 </div>
 <div id="tab-g" class="guide" hidden>
 <p>Die Golden Zone ist der Bereich, in den ein Kurs nach einer Aufwärtsbewegung zurücksetzt: zwischen 61,8 und 78,6 % der Bewegung (Fibonacci). Das Tief der Bewegung gilt als Ungültigkeit, die Erweiterungen 1,272 und 1,618 als Ziele. Hier berechnest du die Marken und siehst, welche Optionsstrategien dazu passen. Die Regeln dazu stehen im Reiter Regelwerke.</p>
@@ -447,6 +490,22 @@ main{max-width:1180px;padding:28px 28px 64px}
 <p id="gh2"></p>
 </div>
 <p class="hint">Nur für Long-Setups. Die Marken berühren nur, was viele Trader beobachten, sie sind keine Garantie. Keine Anlageberatung.</p>
+</div>
+<div id="tab-b" class="guide" hidden>
+<p>Prüft die Golden Zone an der Kurshistorie eines Symbols: Die Seite sucht Aufwärtsbewegungen, wartet auf den Rücksetzer in die Zone (61,8 %) und steigt dort ein. Der Stop liegt am Tief der Bewegung, das Ziel bei der gewählten Erweiterung. Das ist ein Aktien-Backtest. Optionspreise werden nicht simuliert.</p>
+<div class="calc">
+<label>Symbol<input id="bts" type="text" autocapitalize="characters" autocomplete="off" placeholder="META"></label>
+<label>Zeitraum<select id="btp"><option value="TWO_YEARS">2 Jahre</option><option value="FIVE_YEARS" selected>5 Jahre</option></select></label>
+<label>Mindestgröße der Aufwärtsbewegung in %<input id="btm" type="number" inputmode="decimal" value="10"></label>
+<label>Ziel<select id="btt"><option value="1">Hoch der Bewegung (1,0)</option><option value="1.272" selected>Erweiterung 1,272 (TP1)</option><option value="1.618">Erweiterung 1,618 (TP2)</option></select></label>
+<label>Maximale Haltedauer in Handelstagen<input id="bth" type="number" inputmode="decimal" value="40"></label>
+<label>Delta des Short Puts (Schätzung)<input id="btd" type="number" inputmode="decimal" step="0.01" value="0.15"></label>
+<label>Laufzeit des Puts in Kalendertagen<input id="btl" type="number" inputmode="decimal" value="45"></label>
+<button class="link" id="btgo">Backtest starten</button>
+<p class="hint" id="btst"></p>
+<div id="btr"></div>
+</div>
+<p class="hint">Keine Anlageberatung.</p>
 </div>
 <div id="tab-o" class="guide" hidden>
 <p>Rechnet, was das Rollen eines Credit Spreads bringt: Netto-Prämie, Gesamtprämie, neues maximales Risiko und Break-even. Du trägst Prämien in Punkten je Spread ein, so wie sie in der Optionskette stehen. Im Reiter Depot gibt es bei jedem Credit Spread einen Knopf „Rollen“, der die alten Werte einfügt.</p>
@@ -819,14 +878,14 @@ document.getElementById('ksendb').addEventListener('click',function(){ksend(docu
 document.getElementById('kq').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ksend(b.dataset.q)});
 document.getElementById('kclr').addEventListener('click',function(){if(KAC)KAC.abort();KH=[];KB=false;document.getElementById('ksendb').disabled=false;document.getElementById('kmsgs').innerHTML='';document.getElementById('kst').textContent=''});
 function tab(t){['s','h','e','c','r','k','m'].forEach(function(x){document.getElementById('tab-'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});if(t==='m'&&!MOK&&!MB)mload()}
-var MS='Interactive Brokers (IBKR)',MI=[['416904@CBOE','SPX','S&P 500','Punkte'],['320227571@SMART','QQQ','Nasdaq 100 (ETF)','$'],['9579970@SMART','IWM','Russell 2000 (ETF)','$'],['13455763@CBOE','VIX','Volatilitätsindex','Punkte'],['105068053@CBOE','VVIX','Volatilität des VIX','Punkte'],['825711@EUREX','DAX','DAX 40','Punkte']],MB=false,MT=null,MOK=false;
+var MS='Interactive Brokers (IBKR)',MI=[['416904@CBOE','SPX','S&P 500','Punkte'],['320227571@SMART','QQQ','Nasdaq 100 (ETF)','$'],['9579970@SMART','IWM','Russell 2000 (ETF)','$'],['13455763@CBOE','VIX','Volatilitätsindex','Punkte'],['105068053@CBOE','VVIX','Volatilität des VIX','Punkte'],['825711@EUREX','DAX','DAX 40','Punkte'],['51529211@SMART','GLD','Gold (ETF)','$'],['39039301@SMART','SLV','Silber (ETF)','$'],['418893644@SMART','USO','Rohöl (ETF)','$'],['319355766@SMART','UUP','US-Dollar (ETF)','$'],['416921@CBOE','TNX','10-jährige US-Zinsen','%',0.1],['73128548@SMART','DIA','Dow Jones (ETF)','$'],['4356500@EUREX','ESTX50','Euro Stoxx 50','Punkte'],['677037673@SMART','IBIT','Bitcoin (ETF)','$']],MB=false,MT=null,MOK=false;
 function mfmt(x,d){return x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function mstat(s){return s==='REALTIME'?'Echtzeit':s==='DELAYED'?'verzögert':s==='FROZEN'?'Markt zu, letzter Stand':s==='FROZEN_DELAYED'?'Markt zu, verzögert':s==='REJECT'?'keine Daten':'Status unbekannt'}
 function merr(c){return c==='server_not_connected'||c==='server_not_found'?'IBKR ist nicht verbunden. Verbinde Interactive Brokers (IBKR) in claude.ai unter Einstellungen → Connectors.':c==='needs_reauth'?'Die IBKR-Verbindung ist abgelaufen. Verbinde sie in claude.ai unter Einstellungen → Connectors neu.':c==='selection_required'?'Du hast mehrere IBKR-Verbindungen. Wähle eine in claude.ai unter Einstellungen → Connectors.':(c==='not_in_manifest'||c==='approval_required'||c==='consent_required')?'Der Zugriff wurde nicht erlaubt. Tippe auf Aktualisieren, um erneut zu fragen.':c==='blocked_by_policy'?'Deine Organisation blockiert diese Abfrage.':c==='not_granted'||c==='capability_disabled'||c==='capability_removed'?'Live-Daten sind in dieser Ansicht nicht verfügbar. Öffne die Seite über den Claude-Link.':c==='tool_error'?'IBKR hat die Anfrage abgelehnt.':'Die Daten sind gerade nicht erreichbar. Tippe auf Aktualisieren.'}
 async function mget(mcp){var inp={contract_id_exs:MI.map(function(x){return x[0]}),market_data_names:['last','change','prior_close','top_status']};try{return await mcp.callTool(MS,'get_price_snapshot',inp,{cache:false})}catch(e){if(e&&e.retryable){await new Promise(function(r){setTimeout(r,Math.min(e.retryAfterMs||2000,5000))});return await mcp.callTool(MS,'get_price_snapshot',inp,{cache:false})}throw e}}
-function mdraw(p){var h='',vix=null,vv=null;MI.forEach(function(m){var e=p[m[0]]||{},l=e.last&&e.last.price,c=e.change&&e.change.change,q=e.change&&e.change.change_pct,s=e['top-status']&&e['top-status'].status,ts=e.last&&e.last.ts,inv=m[1]==='VIX'||m[1]==='VVIX',cls=typeof c==='number'?((c>=0)!==inv?'up':'dn'):'';h+='<div class="mc '+cls+'"><h4>'+m[1]+'<small>'+m[2]+'</small></h4><div class="mp">'+(typeof l==='number'?mfmt(l,2)+' <small>'+m[3]+'</small>':'–')+'</div><div class="mchg '+cls+'">'+(typeof c==='number'&&typeof q==='number'?(c>=0?'+':'')+mfmt(c,2)+' ('+(q>=0?'+':'')+mfmt(q,2)+' %)':'Veränderung: –')+'</div><div class="ms">'+mstat(s)+(typeof ts==='number'?' · '+new Date(ts*1000).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</div></div>';if(m[1]==='VIX'&&typeof l==='number')vix=l;if(m[1]==='VVIX'&&typeof l==='number')vv=l});document.getElementById('mgrid').innerHTML=h;document.getElementById('mv').textContent=vix==null?'':'VIX '+mfmt(vix,1)+': '+(vix<15?'niedrig':vix<20?'normal':vix<30?'erhöht':'hoch')+' (Richtwerte: unter 15 niedrig, 15–20 normal, 20–30 erhöht, über 30 hoch).'+(vv==null?'':' VVIX '+mfmt(vv,1)+': '+(vv<80?'ruhig':vv<100?'normal':'erhöht')+' (Richtwerte: unter 80 ruhig, 80–100 normal, über 100 erhöht. Der VVIX misst, wie stark der VIX schwanken soll.)')}
+function mdraw(p){var h='',vix=null,vv=null;MI.forEach(function(m){var e=p[m[0]]||{},f=m[4]||1,l=e.last&&typeof e.last.price==='number'?e.last.price*f:null,c=e.change&&typeof e.change.change==='number'?e.change.change*f:null,q=e.change&&e.change.change_pct,s=e['top-status']&&e['top-status'].status,ts=e.last&&e.last.ts,inv=m[1]==='VIX'||m[1]==='VVIX',cls=typeof c==='number'?((c>=0)!==inv?'up':'dn'):'';h+='<div class="mc '+cls+'"><h4>'+m[1]+ic(m[1])+'<small>'+m[2]+'</small></h4><div class="mp">'+(typeof l==='number'?mfmt(l,2)+' <small>'+m[3]+'</small>':'–')+'</div><div class="mchg '+cls+'">'+(typeof c==='number'&&typeof q==='number'?(c>=0?'+':'')+mfmt(c,2)+' ('+(q>=0?'+':'')+mfmt(q,2)+' %)':'Veränderung: –')+'</div><div class="ms">'+mstat(s)+(typeof ts==='number'?' · '+new Date(ts*1000).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</div></div>';if(m[1]==='VIX'&&typeof l==='number')vix=l;if(m[1]==='VVIX'&&typeof l==='number')vv=l});document.getElementById('mgrid').innerHTML=h;document.getElementById('mv').textContent=vix==null?'':'VIX '+mfmt(vix,1)+': '+(vix<15?'niedrig':vix<20?'normal':vix<30?'erhöht':'hoch')+' (Richtwerte: unter 15 niedrig, 15–20 normal, 20–30 erhöht, über 30 hoch).'+(vv==null?'':' VVIX '+mfmt(vv,1)+': '+(vv<80?'ruhig':vv<100?'normal':'erhöht')+' (Richtwerte: unter 80 ruhig, 80–100 normal, über 100 erhöht. Der VVIX misst, wie stark der VIX schwanken soll.)')}
 async function mload(){if(MB)return;var st=document.getElementById('mst'),btn=document.getElementById('mbtn'),mcp=null;try{mcp=await window.claude.use('mcp')}catch(e){}
-if(!mcp){st.textContent='Live-Daten gibt es nur über den Claude-Link mit verbundenem IBKR.';return}
+if(!mcp){try{mdraw({})}catch(e){}st.textContent='Kurse von IBKR gibt es nur über den Claude-Link. Hier siehst du Bitcoin (Bitunix) und die Stimmungswerte.';return}
 MB=true;btn.disabled=true;st.textContent='Lade …';
 try{var r=await mget(mcp),p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(x){p=null}}if(!p||typeof p!=='object')throw {code:'upstream_error'};mdraw(p);MOK=true;st.textContent='Abgerufen um '+new Date().toLocaleTimeString('de-DE')+'. Nur Marktdaten, keine Konto- oder Orderfunktionen.'}
 catch(e){st.textContent=merr(e&&e.code)}
@@ -844,14 +903,14 @@ if(a==='Bull Put Spread'&&b==='Bear Call Spread')return 'Iron Condor';return [a,
 function ddraw(L){var G={},cur={},h='',sm='',keys;
 L.forEach(function(p){var m=/^(\S+)\s+([A-Za-z]{3}\d{2}'\d{2})\s+([\d.]+)\s+(PUT|CALL)/.exec(p.contract_description||''),isO=!!m&&p.asset_class==='OPT',sym=isO?m[1]:String(p.contract_description||'?').split(' ')[0],g=G[sym]||(G[sym]={sym:sym,stk:[],opt:{},u:0,c:p.currency||'?'});
 if(isO){(g.opt[m[2]]=g.opt[m[2]]||[]).push({k:Number(m[3]),r:m[4],q:p.position,p:p})}else g.stk.push(p);
-g.u+=Number(p.unrealized_pnl)||0;var c=p.currency||'?',x=cur[c]||(cur[c]={u:0,d:0,n:0});x.u+=Number(p.unrealized_pnl)||0;x.d+=Number(p.daily_pnl)||0;x.n++});
+g.u+=Number(p.unrealized_pnl)||0;g.d=(g.d||0)+(Number(p.daily_pnl)||0);var c=p.currency||'?',x=cur[c]||(cur[c]={u:0,d:0,n:0});x.u+=Number(p.unrealized_pnl)||0;x.d+=Number(p.daily_pnl)||0;x.n++});
 keys=Object.keys(G).sort(function(a,b){var f=function(g){var k=Infinity;Object.keys(g.opt).forEach(function(e){var d=dmon(e);if(d.k&&d.k<k)k=d.k});return k},fa=f(G[a]),fb=f(G[b]);return fa===fb?(a<b?-1:1):(fa<fb?-1:1)});
-keys.forEach(function(s){var g=G[s],cl=g.u>=0?'up':'dn';h+='<div class="dpos '+cl+'"><div class="dh"><b>'+esc(g.sym)+'</b><span class="pnl '+cl+'">'+dpf(g.u,g.c)+'</span></div>';
+keys.forEach(function(s){var g=G[s],cl=g.u>=0?'up':'dn';h+='<div class="dpos '+cl+'"><div class="dh"><b>'+esc(g.sym)+dtag(g)+'</b><span class="pnl '+cl+'">'+dpf(g.u,g.c)+'</span></div>'+dday(g);
 g.stk.forEach(function(p){var u=Number(p.unrealized_pnl)||0;h+='<div class="dr"><span>'+mfmt(Number(p.position)||0,p.position%1?2:0)+' Stk. \u00b7 Wert '+mfmt(Number(p.market_value)||0,0)+' '+(p.currency==='USD'?'$':p.currency==='EUR'?'€':esc(p.currency))+'</span><span class="pnl '+(u>=0?'up':'dn')+'">'+dpf(u,p.currency)+'</span></div>'});
 Object.keys(g.opt).sort(function(a,b){return (dmon(a).k||0)-(dmon(b).k||0)}).forEach(function(e){var Ls=g.opt[e],d=dmon(e);h+='<div class="dx">'+esc(dcls(Ls,g.stk.length>0)||'Option')+' \u00b7 Verfall '+esc(d.t)+(d.d==null?'':d.d>=0?' \u00b7 in '+d.d+' Tagen':' \u00b7 abgelaufen')+'</div>';
 Ls.slice().sort(function(a,b){return a.k-b.k}).forEach(function(l){var u=Number(l.p.unrealized_pnl)||0;h+='<div class="dr"><span>'+(l.q>0?'+':'\u2212')+Math.abs(l.q)+' \u00d7 '+l.k+' '+(l.r==='PUT'?'Put':'Call')+'</span><span class="pnl '+(u>=0?'up':'dn')+'">'+dpf(u,l.p.currency)+'</span></div>'})});
 h+='</div>'});
-Object.keys(cur).forEach(function(c){var x=cur[c],cl=x.u>=0?'up':'dn';sm+='<div class="mc '+cl+'"><h4>Unrealisiert<small>'+esc(c)+' \u00b7 '+x.n+' Positionen</small></h4><div class="mp"><span class="mchg '+cl+'" style="font-size:22px;margin:0">'+dpf(x.u,c)+'</span></div><div class="ms">Heute: '+dpf(x.d,c)+'</div></div>'});
+Object.keys(cur).forEach(function(c){var x=cur[c],cl=x.u>=0?'up':'dn';sm+='<div class="mc '+cl+'"><h4>Unrealisiert'+ic('Unrealisiert')+'<small>'+esc(c)+' \u00b7 '+x.n+' Positionen</small></h4><div class="mp"><span class="mchg '+cl+'" style="font-size:22px;margin:0">'+dpf(x.u,c)+'</span></div><div class="ms">Heute: '+dpf(x.d,c)+'</div></div>'});
 document.getElementById('dsum').innerHTML=sm;document.getElementById('dlist').innerHTML=h||'<p class="hint">Keine offenen Positionen.</p>'}
 async function dget(mcp){try{return await mcp.callTool(MS,'get_account_positions',{},{cache:false})}catch(e){if(e&&e.retryable){await new Promise(function(r){setTimeout(r,Math.min(e.retryAfterMs||2000,5000))});return await mcp.callTool(MS,'get_account_positions',{},{cache:false})}throw e}}
 async function dload(){if(DB)return;var st=document.getElementById('dst'),btn=document.getElementById('dbtn'),mcp=null;try{mcp=await window.claude.use('mcp')}catch(e){}
@@ -900,9 +959,9 @@ SH.addEventListener('click',function(e){var t=e.target,b=t.closest&&t.closest('.
 var _or=openR;openR=function(i){_or(i);var r=allR()[i];if(r&&r.gz)gzInit()};
 var GA='Aufwärtstrend mit abgeschlossener Bewegung. Der Kurs liegt in der Zone zwischen 0,618 und 0,786 und bestätigt sie, z. B. mit einer Umkehrkerze oder einem Schlusskurs über 0,618.',GL='30–60 Tage, Verfall vor den Earnings',GC='Einstieg erst bei Bestätigung in der Zone. Lege die Positionsgröße vorher fest.',GB='Kein klarer Aufwärtstrend. Der Kurs liegt unter dem Tief. Earnings in der Laufzeit.';
 function GZ(n,o){S.push({n:n,view:o.v,iv:o.iv,d:o.d,type:o.t,c:['gz'],s:o.s,g:o.g,l:o.l,be:o.be,w:o.w,p:o.p,pr:o.pr});D[n]={lz:o.lz||GL,st:o.st,tp:o.tp,sl:o.sl};IVH[n]=o.ivh;W(n,o.a||GA,o.b+' '+GB,o.c||GC);if(o.lg)LG[n]=o.lg}
-GZ('Golden Zone Bull Put Spread',{v:'bull',iv:'hoch',d:1,t:'Credit',s:'Put am oder unter dem Tief der Bewegung verkaufen, tieferen Put kaufen',g:'Erhaltene Prämie',l:'Spread-Breite − Prämie',be:'Short-Put − Prämie',w:'Du verkaufst Prämie nach dem Rücksetzer in die Golden Zone. Hält das Tief der Bewegung, verfällt der Spread wertlos. Bei hohem IVP ist die Prämie gut bezahlt.',p:[[0,-22],[40,-22],[60,10],[100,10]],st:'Short Put am oder unter dem Tief (1,0), aggressiver an der 0,786-Marke. Spread-Breite nach Risikobudget',tp:'50 % der Prämie',sl:'Schlusskurs unter dem Tief (1,0): Das Setup ist ungültig, schließen. Alternativ 2× erhaltene Prämie',ivh:'Ideal ab ca. 50, dann ist die Prämie gut bezahlt. Bei niedrigem IVP lieber ein Bull Call Spread.',a:GA+' IVP ab ca. 50.',b:'Niedriger IVP.',lg:[['P',-1,-8],['P',1,-12]]});
-GZ('Golden Zone Cash-Secured Put',{v:'bull',iv:'hoch',d:0,t:'Credit',s:'Put am oder unter dem Tief der Bewegung verkaufen, Kapital für die Andienung bereithalten',g:'Erhaltene Prämie',l:'Strike − Prämie (Aktie fällt auf 0)',be:'Strike − Prämie',w:'Wie der Bull Put Spread, aber ohne Schutz-Put: mehr Prämie, dafür offenes Risiko. Nur bei Aktien, die du am Tief besitzen willst.',p:[[0,-28],[50,10],[100,10]],st:'Short Put am oder unter dem Tief (1,0)',tp:'50 % der Prämie',sl:'Schlusskurs unter dem Tief: schließen oder die Andienung bewusst akzeptieren. Alternativ 2× erhaltene Prämie',ivh:'Ideal ab ca. 50. Bei niedriger IV bekommst du wenig Prämie für das Andienungsrisiko.',a:GA+' Du würdest die Aktie am Strike gern besitzen und das Kapital ist frei. IVP ab ca. 50.',b:'Aktie, die du nicht besitzen willst. Niedriger IVP.',lg:[['P',-1,-8]]});
-GZ('Golden Zone Iron Condor',{v:'neutral',iv:'hoch',d:1,t:'Credit',s:'Bull Put Spread unter dem Tief plus Bear Call Spread über dem Hoch oder der 0,5-Marke',g:'Erhaltene Prämie',l:'Spread-Breite − Prämie',be:'Zwei Punkte: Short Put − Prämie, Short Call + Prämie',w:'Der Kurs soll nach dem Rücksetzer in einer Spanne bleiben. Das Tief ist die Unterstützung, das Hoch oder die 0,5-Marke der Widerstand.',p:[[0,-20],[25,-20],[38,10],[62,10],[75,-20],[100,-20]],st:'Put-Seite: Short Put am oder unter dem Tief. Call-Seite: Short Call über dem Hoch (vorsichtiger) oder über der 0,5-Marke (aggressiver). Flügel nach Risikobudget',tp:'50 % der Prämie',sl:'Schlusskurs unter dem Tief oder über dem Hoch: die betroffene Seite schließen. Alternativ 2× erhaltene Prämie',ivh:'Ideal ab ca. 50. Bei niedrigem IVP ist die Prämie im Verhältnis zum Risiko zu klein.',a:'Der Kurs liegt in der Zone und zeigt keinen klaren Ausbruch, die Bewegung wirkt ruhig. Unterstützung (Tief) und Widerstand (Hoch oder 0,5-Marke) sind eindeutig. IVP ab ca. 50.',b:'Trendtag oder Ausbruch. Niedriger IVP.',c:'Einstieg nach einem ruhigen Tag in der Zone, nicht bei einem schnellen Fall. Bei 50 % der Prämie schließen.',lg:[['P',1,-12],['P',-1,-8],['C',-1,10],['C',1,15]]});
+GZ('Golden Zone Bull Put Spread',{v:'bull',iv:'hoch',d:1,t:'Credit',s:'Put am oder unter dem Tief der Bewegung verkaufen, tieferen Put kaufen',g:'Erhaltene Prämie',l:'Spread-Breite − Prämie',be:'Short-Put − Prämie',w:'Du verkaufst Prämie nach dem Rücksetzer in die Golden Zone. Hält das Tief der Bewegung, verfällt der Spread wertlos. Bei hohem IVP ist die Prämie gut bezahlt.',p:[[0,-22],[40,-22],[60,10],[100,10]],st:'Short Put am oder unter dem Tief (1,0), aggressiver an der 0,786-Marke. Delta des Short Puts etwa 0,10 bis 0,20. Spread-Breite nach Risikobudget',tp:'50 % der Prämie',sl:'Schlusskurs unter dem Tief (1,0): Das Setup ist ungültig, schließen. Alternativ 2× erhaltene Prämie',ivh:'Ideal ab ca. 50, dann ist die Prämie gut bezahlt. Bei niedrigem IVP lieber ein Bull Call Spread.',a:GA+' IVP ab ca. 50.',b:'Niedriger IVP.',lg:[['P',-1,-8],['P',1,-12]]});
+GZ('Golden Zone Cash-Secured Put',{v:'bull',iv:'hoch',d:0,t:'Credit',s:'Put am oder unter dem Tief der Bewegung verkaufen, Kapital für die Andienung bereithalten',g:'Erhaltene Prämie',l:'Strike − Prämie (Aktie fällt auf 0)',be:'Strike − Prämie',w:'Wie der Bull Put Spread, aber ohne Schutz-Put: mehr Prämie, dafür offenes Risiko. Nur bei Aktien, die du am Tief besitzen willst.',p:[[0,-28],[50,10],[100,10]],st:'Short Put am oder unter dem Tief (1,0). Delta etwa 0,10 bis 0,20',tp:'50 % der Prämie',sl:'Schlusskurs unter dem Tief: schließen oder die Andienung bewusst akzeptieren. Alternativ 2× erhaltene Prämie',ivh:'Ideal ab ca. 50. Bei niedriger IV bekommst du wenig Prämie für das Andienungsrisiko.',a:GA+' Du würdest die Aktie am Strike gern besitzen und das Kapital ist frei. IVP ab ca. 50.',b:'Aktie, die du nicht besitzen willst. Niedriger IVP.',lg:[['P',-1,-8]]});
+GZ('Golden Zone Iron Condor',{v:'neutral',iv:'hoch',d:1,t:'Credit',s:'Bull Put Spread unter dem Tief plus Bear Call Spread über dem Hoch oder der 0,5-Marke',g:'Erhaltene Prämie',l:'Spread-Breite − Prämie',be:'Zwei Punkte: Short Put − Prämie, Short Call + Prämie',w:'Der Kurs soll nach dem Rücksetzer in einer Spanne bleiben. Das Tief ist die Unterstützung, das Hoch oder die 0,5-Marke der Widerstand.',p:[[0,-20],[25,-20],[38,10],[62,10],[75,-20],[100,-20]],st:'Put-Seite: Short Put am oder unter dem Tief, Delta etwa 0,10 bis 0,20. Call-Seite (ebenfalls Delta etwa 0,10 bis 0,20): Short Call über dem Hoch (vorsichtiger) oder über der 0,5-Marke (aggressiver). Flügel nach Risikobudget',tp:'50 % der Prämie',sl:'Schlusskurs unter dem Tief oder über dem Hoch: die betroffene Seite schließen. Alternativ 2× erhaltene Prämie',ivh:'Ideal ab ca. 50. Bei niedrigem IVP ist die Prämie im Verhältnis zum Risiko zu klein.',a:'Der Kurs liegt in der Zone und zeigt keinen klaren Ausbruch, die Bewegung wirkt ruhig. Unterstützung (Tief) und Widerstand (Hoch oder 0,5-Marke) sind eindeutig. IVP ab ca. 50.',b:'Trendtag oder Ausbruch. Niedriger IVP.',c:'Einstieg nach einem ruhigen Tag in der Zone, nicht bei einem schnellen Fall. Bei 50 % der Prämie schließen.',lg:[['P',1,-12],['P',-1,-8],['C',-1,10],['C',1,15]]});
 GZ('Golden Zone Iron Butterfly',{v:'neutral',iv:'hoch',d:1,t:'Credit',s:'Call und Put nahe dem Kurs in der Zone verkaufen, Flügel kaufen',g:'Erhaltene Prämie',l:'Flügelbreite − Prämie',be:'Strike ± Prämie',w:'Mehr Prämie als der Iron Condor, aber eine schmale Gewinnzone: Der Kurs soll nahe dem aktuellen Niveau bleiben.',p:[[0,-20],[30,-20],[50,22],[70,-20],[100,-20]],lz:'14–45 Tage, Verfall vor den Earnings',st:'Short-Strikes nahe dem Kurs, Flügel etwa bis zur 0,786- und zur 0,5-Marke',tp:'25–50 % der Prämie',sl:'Verlust von 1× bis 1,5× Prämie oder der Kurs verlässt die Spanne',ivh:'Ideal ab ca. 50, oft bei erhöhter IV.',a:'Der Kurs hängt ruhig nahe einem Level in der Zone. IVP ab ca. 50.',b:'Trendtag. Niedriger IVP.',lg:[['P',1,-8],['P',-1,0],['C',-1,0],['C',1,8]]});
 GZ('Golden Zone Bull Call Spread',{v:'bull',iv:'niedrig',d:1,t:'Debit',s:'Call nahe dem Kurs kaufen, Call am Hoch oder bei TP1 verkaufen',g:'Strike-Abstand − Prämie',l:'Bezahlte Prämie',be:'Long-Strike + Prämie',w:'Richtungswette auf die Fortsetzung der Aufwärtsbewegung nach dem Rücksetzer. Bei niedrigem IVP sind die Optionen günstig.',p:[[0,-14],[40,-14],[65,18],[100,18]],lz:'45–60 Tage, Verfall vor den Earnings',st:'Long Call am Geld (Delta 0,50–0,60), Short Call am Hoch oder bei TP1 (1,272)',tp:'50–75 % des maximalen Gewinns, oder Teilgewinn bei TP1',sl:'−50 % der Prämie oder Schlusskurs unter dem Tief',ivh:'Passt bei niedrigem bis mittlerem IVP (bis ca. 50). Bei hohem IVP lieber ein Bull Put Spread.',a:GA+' IVP niedrig bis mittel. Das Ziel (Hoch oder TP1) ist klar.',b:'Hoher IVP, dann ist der Spread teuer.',lg:[['C',1,0],['C',-1,10]]});
 GZ('Golden Zone Long Call',{v:'bull',iv:'niedrig',d:1,t:'Debit',s:'Call nahe dem Kurs kaufen',g:'Unbegrenzt',l:'Bezahlte Prämie',be:'Strike + Prämie',w:'Wie der Bull Call Spread, aber ohne Deckel nach oben: Du setzt auf die Erweiterungen TP1 und TP2.',p:[[0,-18],[50,-18],[100,28]],lz:'60–90 Tage, Verfall vor den Earnings',st:'Call am Geld bis leicht im Geld (Delta 0,50–0,70)',tp:'Teilgewinn bei TP1 (1,272), Rest bei TP2 (1,618)',sl:'−50 % der Prämie oder Schlusskurs unter dem Tief',ivh:'Ideal unter ca. 30–40. Bei hohem IVP lieber ein Bull Call Spread.',a:GA+' IVP niedrig (unter ca. 30–40).',b:'Hoher IVP.',lg:[['C',1,0]]});
@@ -914,7 +973,7 @@ var DQ=null;
 function dmlim(){var v=50;try{var s=Number(localStorage.getItem('mlim'));if(s>0&&s<=100)v=s}catch(e){}return v}
 function dmdraw(q){DQ=q;var el=document.getElementById('dmarg');if(!q||!(q.net_liquidation>0)){el.innerHTML='<p class="hint">Margin-Daten sind gerade nicht verfügbar.</p>';return}
 var nl=q.net_liquidation,c=q.currency||'EUR',sy=c==='EUR'?'€':c==='USD'?'$':c,f=function(x){return mfmt(Number(x)||0,0)+' '+sy},cs=q.excess_liquidity/nl*100,ua=q.maintenance_margin/nl*100,lim=dmlim(),cc=cs>=50?'up':cs>=20?'':'dn',uc=ua<=lim?'up':'dn';
-el.innerHTML='<h3 class="rw-sec" style="margin-top:6px">Margin-Auslastung (IBKR)</h3><div class="mgrid"><div class="mc '+cc+'"><h4>Cushion<small>Excess Liquidity / Nettoliquidation</small></h4><div class="mp">'+mfmt(cs,1)+' %</div><div class="ms">'+(cs>=50?'komfortabel':cs>=20?'mittel':'knapp')+'</div></div><div class="mc '+uc+'"><h4>Auslastung<small>Maintenance Margin / Nettoliquidation</small></h4><div class="mp">'+mfmt(ua,1)+' %</div><div class="ms">'+(ua<=lim?'unter':'über')+' deinem Limit von '+mfmt(lim,0)+' %</div></div><div class="mc"><h4>Verfügbare Mittel<small>für neue Positionen</small></h4><div class="mp">'+f(q.available_funds)+'</div></div><div class="mc"><h4>Nettoliquidation<small>Kontowert</small></h4><div class="mp">'+f(nl)+'</div><div class="ms">Hebel '+esc(q.leverage||'–')+'</div></div></div><div class="mbar"><div class="mfill '+uc+'" style="width:'+Math.min(100,Math.max(0,ua)).toFixed(1)+'%"></div><span class="mlim" style="left:'+Math.min(100,lim)+'%"></span></div><p class="hint">Der Strich zeigt dein Limit. Initial Margin '+f(q.initial_margin)+' · Maintenance Margin '+f(q.maintenance_margin)+' · Excess Liquidity '+f(q.excess_liquidity)+'. Fällt der Cushion auf 0 %, kann IBKR Positionen zwangsweise schließen. Richtwerte für den Cushion: über 50 % komfortabel, 20 bis 50 % mittel, unter 20 % knapp.</p><label class="ck" style="margin:4px 0 14px">Mein Limit für die Auslastung in %<input id="dlim" type="number" inputmode="decimal" value="'+lim+'" style="width:90px;margin-left:10px"></label>'}
+el.innerHTML='<h3 class="rw-sec" style="margin-top:6px">Margin-Auslastung (IBKR)'+ic('Margin-Auslastung')+'</h3><div class="mgrid"><div class="mc '+cc+'"><h4>Cushion'+ic('Cushion')+'<small>Excess Liquidity / Nettoliquidation</small></h4><div class="mp">'+mfmt(cs,1)+' %</div><div class="ms">'+(cs>=50?'komfortabel':cs>=20?'mittel':'knapp')+'</div></div><div class="mc '+uc+'"><h4>Auslastung'+ic('Margin-Auslastung')+'<small>Maintenance Margin / Nettoliquidation</small></h4><div class="mp">'+mfmt(ua,1)+' %</div><div class="ms">'+(ua<=lim?'unter':'über')+' deinem Limit von '+mfmt(lim,0)+' %</div></div><div class="mc"><h4>Verfügbare Mittel'+ic('Verfügbare Mittel')+'<small>für neue Positionen</small></h4><div class="mp">'+f(q.available_funds)+'</div></div><div class="mc"><h4>Nettoliquidation'+ic('Nettoliquidation')+'<small>Kontowert</small></h4><div class="mp">'+f(nl)+'</div><div class="ms">Hebel '+esc(q.leverage||'–')+'</div></div></div><div class="mbar"><div class="mfill '+uc+'" style="width:'+Math.min(100,Math.max(0,ua)).toFixed(1)+'%"></div><span class="mlim" style="left:'+Math.min(100,lim)+'%"></span></div><p class="hint">Der Strich zeigt dein Limit. Initial Margin '+f(q.initial_margin)+' · Maintenance Margin '+f(q.maintenance_margin)+' · Excess Liquidity '+f(q.excess_liquidity)+'. Fällt der Cushion auf 0 %, kann IBKR Positionen zwangsweise schließen. Richtwerte für den Cushion: über 50 % komfortabel, 20 bis 50 % mittel, unter 20 % knapp.</p><label class="ck" style="margin:4px 0 14px">Mein Limit für die Auslastung in %<input id="dlim" type="number" inputmode="decimal" value="'+lim+'" style="width:90px;margin-left:10px"></label>'}
 document.getElementById('dmarg').addEventListener('input',function(e){if(e.target.id==='dlim'){var v=Number(e.target.value);if(v>0&&v<=100){try{localStorage.setItem('mlim',String(v))}catch(x){}dmdraw(DQ);var n=document.getElementById('dlim');if(n)n.focus()}}});
 async function dload(){if(DB)return;var st=document.getElementById('dst'),btn=document.getElementById('dbtn'),mcp=null;try{mcp=await window.claude.use('mcp')}catch(e){}
 if(!mcp){st.textContent='Das Depot gibt es nur über den Claude-Link mit verbundenem IBKR.';return}
@@ -924,8 +983,8 @@ catch(e){st.textContent=merr(e&&e.code)}
 DB=false;btn.disabled=false}
 function tab(t){['s','h','e','c','r','k','m','d','g','o'].forEach(function(x){document.getElementById('tab-'+x).hidden=x!==t});document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});if(t==='m'&&!MOK&&!MB)mload();if(t==='d'&&!DOK&&!DB)dload()}
 function ern(){try{return JSON.parse(localStorage.getItem('earn')||'{}')}catch(e){return {}}}
-function ernDate(s){var m=ern();return m[s]!==undefined?m[s]:(s==='META'?'2027-01-27':'')}
-var DPOS=null,DGR={},DST=[];
+function ernDate(s){var m=ern();return m[s]!==undefined&&m[s]!==''?m[s]:(DEARN[s]||(s==='META'?'2027-01-27':''))}
+var DPOS=null,DGR={},DST=[],DPX={},DEARN={},DCH={};
 function dsgn(x){return x>=0?'+':'\u2212'}
 function dus(x){return dsgn(x)+mfmt(Math.abs(x),0)+' $'}
 function dlegs(L){var o=[];L.forEach(function(p){var m=/^(\S+)\s+([A-Za-z]{3}\d{2}'\d{2})\s+([\d.]+)\s+(PUT|CALL)/.exec(p.contract_description||'');if(m&&p.asset_class==='OPT'&&p.currency==='USD')o.push({sym:m[1],exp:m[2],ed:dmon(m[2]),k:Number(m[3]),r:m[4],q:Number(p.position),avg:Number(p.average_price)||0,mkt:Number(p.market_price)||0,u:Number(p.unrealized_pnl)||0,id:p.contract_id})});return o}
@@ -935,25 +994,42 @@ if(a.length===2&&a[0].q*a[1].q<0&&Math.abs(a[0].q)===Math.abs(a[1].q)){var lo=a[
 if(r==='PUT'){if(lo.q>0){nm='Bull Put Spread';cd=true;sh=hi;lg=lo}else{nm='Bear Put Spread';cd=false;sh=lo;lg=hi}cr=hi.avg-lo.avg}else{if(lo.q<0){nm='Bear Call Spread';cd=true;sh=lo;lg=hi}else{nm='Bull Call Spread';cd=false;sh=hi;lg=lo}cr=lo.avg-hi.avg}
 S2.push({sym:lo.sym,exp:lo.exp,ed:lo.ed,nm:nm,r:r,lo:lo,hi:hi,sh:sh,lg:lg,cd:cd,cr:cr,n:n,w:w,maxP:cd?cr*100*n:(w-cr)*100*n,maxL:cd?(w-cr)*100*n:cr*100*n,u:lo.u+hi.u,close:cd?(sh.mkt-lg.mkt):(lg.mkt-sh.mkt)})}else a.forEach(function(l){sg.push(l)})})});
 return {S:S2,sg:sg}}
-function dwarn(St,sg){var W=[];St.forEach(function(s){var dd=s.ed&&s.ed.d,nm=s.sym+' '+s.nm+' '+s.lo.k+'/'+s.hi.k+' ('+(s.ed?s.ed.t:'?')+')';
+
+
+function dsy(c){return c==='USD'?'$':c==='EUR'?'€':c}
+function dtag(g){var c=DCH[g.sym];return c?' <span class="pnl '+(c.chg>=0?'up':'dn')+'" style="font-size:13px;margin-left:8px">'+dsgn(c.pct)+mfmt(Math.abs(c.pct),2)+' % heute</span>':''}
+function dday(g){var c=DCH[g.sym],sy=dsy(g.c),a=c?(c.chg>=0?'up':'dn'):'';return '<div class="dr"><span class="pnl '+a+'">'+(c?'Basiswert '+(DPX[g.sym]?mfmt(DPX[g.sym],2)+' '+sy+' · ':'')+'heute '+dsgn(c.chg)+mfmt(Math.abs(c.chg),2)+' '+sy+' ('+dsgn(c.pct)+mfmt(Math.abs(c.pct),2)+' %)':'Basiswert heute: keine Kursdaten')+'</span><span class="pnl '+(g.d>=0?'up':'dn')+'">Position heute '+dpf(g.d||0,g.c)+'</span></div>'}
+function dpx(sym,k){var p=DPX[sym];return p&&k/p>0.3&&k/p<3?p:null}
+function dbe(s){var px=dpx(s.sym,s.sh.k);if(!px)return '';var put=s.r==='PUT',be=put?s.hi.k-s.cr:s.lo.k+s.cr,ds=put?(px-s.sh.k)/px:(s.sh.k-px)/px,db=put?(px-be)/px:(be-px)/px,f=function(x){return x>=0?mfmt(x*100,1)+' % entfernt':'überschritten'};return ' · Kurs '+mfmt(px,2)+' · Short-Strike '+f(ds)+' · Break-even '+mfmt(be,2)+' ('+f(db)+')'}
+function ddcard(O){var sh=0,dl=0,n=0,c=0;O.forEach(function(l){var g=DGR[l.id];if(!g||typeof g.delta!=='number')return;c++;var d=g.delta*l.q*100;sh+=d;var p=dpx(l.sym,l.k);if(p){dl+=d*p;n++}});if(!c)return '';return '<div class="mc"><h4>Delta'+ic('Depot-Delta')+'<small>Aktien-Äquivalent der Optionen</small></h4><div class="mp">'+dsgn(sh)+mfmt(Math.abs(sh),0)+' Aktien</div><div class="ms">'+(sh>=0?'insgesamt bullisch':'insgesamt bärisch')+(n===c?' · ≈ '+dus(dl*0.01)+' je 1 % Marktbewegung':'')+'</div></div>'}
+function dklump(Con,ml){var k=Object.keys(Con).sort(function(a,b){return Con[b]-Con[a]});if(!k.length||!(ml>0))return '';var top=k[0],h='<h4>Klumpenrisiko'+ic('Klumpenrisiko')+'</h4><p class="hint" style="margin:0 0 6px">Größter Einzelposten: '+esc(top)+' mit '+mfmt(Con[top],0)+' $ ('+mfmt(Con[top]/ml*100,0)+' % des maximalen Verlusts).</p>';k.slice(0,8).forEach(function(s){var pc=Con[s]/ml*100;h+='<div class="srow"><span>'+esc(s)+'<small>'+mfmt(Con[s],0)+' $ max. Verlust</small></span><span class="pnl '+(pc>=25?'dn':'')+'">'+mfmt(pc,0)+' %</span></div><div class="mbar" style="margin:0 0 6px"><div class="mfill '+(pc>=25?'dn':'up')+'" style="width:'+Math.min(100,pc).toFixed(0)+'%"></div></div>'});return h+'<p class="hint">Ab 25 % in einem Titel ist das Risiko stark gebündelt.</p>'}
+async function dext(pos){var sy={};pos.forEach(function(x){var m=/^(\S+)\s+[A-Za-z]{3}\d{2}'\d{2}\s+[\d.]+\s+(PUT|CALL)/.exec(x.contract_description||'');if(m&&x.asset_class==='OPT'&&x.currency==='USD'&&String(x.contract_description).indexOf('@CBOE')<0)sy[m[1]]=1;else if(x.asset_class==='STK'&&x.currency==='USD')sy[String(x.contract_description).split(' ')[0]]=1});
+var nm=Object.keys(sy);if(!nm.length)return;var cm={};try{cm=JSON.parse(localStorage.getItem('ucid')||'{}')}catch(e){}
+for(var i=0;i<nm.length;i++){if(!cm[nm[i]]){try{cm[nm[i]]=await ibcid(nm[i])}catch(e){}}}
+try{localStorage.setItem('ucid',JSON.stringify(cm))}catch(e){}
+var ids=nm.filter(function(n){return cm[n]});if(!ids.length)return;
+try{var p=await ibc('get_price_snapshot',{contract_id_exs:ids.map(function(n){return cm[n]+'@SMART'}),market_data_names:['last','change']});ids.forEach(function(n){var v=p[cm[n]+'@SMART'];if(v&&v.last&&typeof v.last.price==='number')DPX[n]=v.last.price;if(v&&v.change&&typeof v.change.change==='number'&&typeof v.change.change_pct==='number')DCH[n]={chg:v.change.change,pct:v.change.change_pct}})}catch(e){}
+try{var r=await ibc('search_earnings_insights',{contract_ids:ids.map(function(n){return cm[n]}),type:'preview',start:new Date().toISOString(),size:50});(r.insights||[]).forEach(function(x){var d=String(x.reporting_date||'').slice(0,10),t=x.ticker;if(d&&t&&(!DEARN[t]||d<DEARN[t]))DEARN[t]=d})}catch(e){}}
+function dwarn(St,sg){var W=[];if(DQ&&DQ.net_liquidation>0){var ua=DQ.maintenance_margin/DQ.net_liquidation*100,lim=dmlim(),cs=DQ.excess_liquidity/DQ.net_liquidation*100;if(ua>lim)W.push({l:3,t:'Margin-Auslastung '+mfmt(ua,1)+' % liegt über deinem Limit von '+mfmt(lim,0)+' %.'});if(cs<20)W.push({l:3,t:'Cushion nur '+mfmt(cs,1)+' %: Gefahr von Zwangsschließungen bei weiter fallenden Kursen.'})}St.forEach(function(s){var dd=s.ed&&s.ed.d,nm=s.sym+' '+s.nm+' '+s.lo.k+'/'+s.hi.k+' ('+(s.ed?s.ed.t:'?')+')';
 if(s.cd){var pct=s.maxP>0?s.u/s.maxP:0,lr=s.cr>0?-s.u/(s.cr*100*s.n):0,g=DGR[s.sh.id];if(pct>=0.5)W.push({l:1,t:nm+': '+mfmt(pct*100,0)+' % des maximalen Gewinns erreicht. Take-Profit-Kandidat.'});
 if(lr>=2)W.push({l:3,t:nm+': Verlust von '+mfmt(lr*100,0)+' % der erhaltenen Prämie. Stop-Loss-Kandidat (2× Prämie).'});else if(lr>=1)W.push({l:2,t:nm+': Verlust von '+mfmt(lr*100,0)+' % der erhaltenen Prämie.'});
 if(g&&typeof g.delta==='number'&&Math.abs(g.delta)>=0.3)W.push({l:Math.abs(g.delta)>=0.5?3:2,t:nm+': Short-Strike unter Druck (Delta '+mfmt(Math.abs(g.delta),2)+').'});
 if(dd!=null&&dd>=0&&dd<=21)W.push({l:2,t:nm+': nur noch '+dd+' Tage bis zum Verfall.'})}
+var px=dpx(s.sym,s.sh.k);if(px){var dsx=s.r==='PUT'?(px-s.sh.k)/px:(s.sh.k-px)/px;if(dsx<=0)W.push({l:3,t:nm+': Kurs ('+mfmt(px,2)+') hat den Short-Strike erreicht oder überschritten.'});else if(dsx<0.03)W.push({l:2,t:nm+': Kurs nur noch '+mfmt(dsx*100,1)+' % vom Short-Strike entfernt.'})}
 var e=ernDate(s.sym);if(e&&s.ed&&s.ed.k){var ek=Date.parse(e+'T00:00:00Z');if(ek>=Date.now()-86400000&&ek<=s.ed.k+86400000)W.push({l:3,t:nm+': Earnings am '+e.split('-').reverse().join('.')+' liegen vor dem Verfall.'})}});
 sg.forEach(function(l){var dd=l.ed&&l.ed.d;if(l.q<0&&dd!=null&&dd>=0&&dd<=21)W.push({l:2,t:l.sym+' Short '+l.k+' '+(l.r==='PUT'?'Put':'Call')+' ('+l.ed.t+'): nur noch '+dd+' Tage bis zum Verfall.'})});
 W.sort(function(a,b){return b.l-a.l});return W}
 function drisk(){var el=document.getElementById('drisk');if(!DPOS){el.innerHTML='';return}
-var O=dlegs(DPOS),R=dstruct(O),St=R.S,sg=R.sg,th=0,vg=0,hg=false,ml=0,Cal={},syms={},W,h,keys,add=function(ed,m,u){var k=ed&&ed.k?ed.k:0,c=Cal[k]||(Cal[k]={t:ed?ed.t:'?',d:ed?ed.d:null,n:0,m:0,u:0});c.n++;c.m+=m;c.u+=u};
+var O=dlegs(DPOS),R=dstruct(O),St=R.S,sg=R.sg,th=0,vg=0,hg=false,ml=0,Con={},Cal={},syms={},W,h,keys,add=function(ed,m,u){var k=ed&&ed.k?ed.k:0,c=Cal[k]||(Cal[k]={t:ed?ed.t:'?',d:ed?ed.d:null,n:0,m:0,u:0});c.n++;c.m+=m;c.u+=u};
 DST=St;O.forEach(function(l){var g=DGR[l.id];if(g&&typeof g.theta==='number'){hg=true;th+=g.theta*l.q*100;vg+=(Number(g.vega)||0)*l.q*100}});
-St.forEach(function(s){ml+=s.maxL;add(s.ed,s.maxL,s.u);syms[s.sym]=1});sg.forEach(function(l){var m=l.q>0?l.avg*100*l.q:0;ml+=m;add(l.ed,m,l.u);syms[l.sym]=1});
-W=dwarn(St,sg);
-h='<div class="rsk"><h3 class="rw-sec" style="margin:0 0 8px">Depot-Risiko (Optionen in USD)</h3><div class="mgrid"><div class="mc dn"><h4>Max. Verlust<small>Spreads und gekaufte Optionen</small></h4><div class="mp">'+mfmt(ml,0)+' $</div></div>'+(hg?'<div class="mc '+(th>=0?'up':'dn')+'"><h4>Theta pro Tag<small>Zeitwert</small></h4><div class="mp">'+dus(th)+'</div><div class="ms">'+(th>=0?'arbeitet für dich':'arbeitet gegen dich')+'</div></div><div class="mc"><h4>Vega<small>pro Vol-Punkt</small></h4><div class="mp">'+dus(vg)+'</div><div class="ms">'+(vg<0?'steigende IV schadet':'steigende IV hilft')+'</div></div>':'')+'<div class="mc '+(W.length?(W[0].l>=3?'dn':''):'up')+'"><h4>Warnungen<small>siehe unten</small></h4><div class="mp">'+W.length+'</div></div></div>';
-h+='<h4>Warnungen</h4><ul class="wl">'+(W.length?W.map(function(w){return '<li class="w'+w.l+'">'+esc(w.t)+'</li>'}).join(''):'<li>Keine Warnungen.</li>')+'</ul>';
+St.forEach(function(s){ml+=s.maxL;Con[s.sym]=(Con[s.sym]||0)+s.maxL;add(s.ed,s.maxL,s.u);syms[s.sym]=1});sg.forEach(function(l){var m=l.q>0?l.avg*100*l.q:0;ml+=m;Con[l.sym]=(Con[l.sym]||0)+m;add(l.ed,m,l.u);syms[l.sym]=1});
+W=dwarn(St,sg);var dcard=ddcard(O),kl=dklump(Con,ml);
+h='<div class="rsk"><h3 class="rw-sec" style="margin:0 0 8px">Depot-Risiko (Optionen in USD)</h3><div class="mgrid"><div class="mc dn"><h4>Max. Verlust'+ic('Max. Verlust')+'<small>Spreads und gekaufte Optionen</small></h4><div class="mp">'+mfmt(ml,0)+' $</div></div>'+(hg?'<div class="mc '+(th>=0?'up':'dn')+'"><h4>Theta pro Tag'+ic('Depot-Theta')+'<small>Zeitwert</small></h4><div class="mp">'+dus(th)+'</div><div class="ms">'+(th>=0?'arbeitet für dich':'arbeitet gegen dich')+'</div></div><div class="mc"><h4>Vega'+ic('Depot-Vega')+'<small>pro Vol-Punkt</small></h4><div class="mp">'+dus(vg)+'</div><div class="ms">'+(vg<0?'steigende IV schadet':'steigende IV hilft')+'</div></div>':'')+dcard+'<div class="mc '+(W.length?(W[0].l>=3?'dn':''):'up')+'"><h4>Warnungen'+ic('Depot-Warnungen')+'<small>siehe unten</small></h4><div class="mp">'+W.length+'</div></div></div>';
+h+='<h4>Warnungen'+ic('Depot-Warnungen')+'</h4><ul class="wl">'+(W.length?W.map(function(w){return '<li class="w'+w.l+'">'+esc(w.t)+'</li>'}).join(''):'<li>Keine Warnungen.</li>')+'</ul>';
 keys=Object.keys(Cal).map(Number).sort(function(a,b){return a-b});
-h+='<h4>Verfallskalender</h4><table class="vk"><tr><th>Verfall</th><th>Tage</th><th>Pos.</th><th>Max. Verlust</th><th>Unrealisiert</th></tr>'+keys.map(function(k){var c=Cal[k];return '<tr><td>'+esc(c.t)+'</td><td>'+(c.d==null?'–':c.d)+'</td><td>'+c.n+'</td><td>'+mfmt(c.m,0)+' $</td><td class="pnl '+(c.u>=0?'up':'dn')+'">'+dus(c.u)+'</td></tr>'}).join('')+'</table>';
-h+='<h4>Spreads</h4>'+St.map(function(s,i){var ic=St.some(function(t){return t!==s&&t.sym===s.sym&&t.exp===s.exp&&t.cd&&s.cd&&t.r!==s.r}),g=DGR[s.sh.id],pc=s.maxP>0?s.u/s.maxP*100:0;return '<div class="srow"><span>'+esc(s.sym)+' '+esc(s.nm)+(ic?' (Iron Condor)':'')+' '+s.lo.k+'/'+s.hi.k+' ×'+s.n+'<small>'+esc(s.ed?s.ed.t:'?')+(s.ed&&s.ed.d!=null?' · in '+s.ed.d+' Tagen':'')+' · '+mfmt(pc,0)+' % vom max. Gewinn'+(g&&typeof g.delta==='number'?' · Short-Delta '+mfmt(Math.abs(g.delta),2):'')+'</small></span><span style="text-align:right"><span class="pnl '+(s.u>=0?'up':'dn')+'">'+dus(s.u)+'</span>'+(s.cd?'<br><button class="link" data-roll="'+i+'">Rollen</button>':'')+'</span></div>'}).join('');
-h+='<h4>Earnings-Termine</h4><p class="hint">Trage die nächsten Earnings ein. Die Seite kann sie nicht abrufen und warnt, wenn sie vor einem Verfall liegen.</p>'+Object.keys(syms).filter(function(s){return ['SPY','QQQ','IWM','VIX'].indexOf(s)<0}).sort().map(function(s){return '<label class="ck" style="margin:6px 0"><span style="min-width:64px">'+esc(s)+'</span><input type="date" data-earn="'+esc(s)+'" value="'+esc(ernDate(s))+'" style="width:auto"></label>'}).join('');
+h+='<h4>Verfallskalender'+ic('Verfallskalender')+'</h4><table class="vk"><tr><th>Verfall</th><th>Tage</th><th>Pos.</th><th>Max. Verlust</th><th>Unrealisiert</th></tr>'+keys.map(function(k){var c=Cal[k];return '<tr><td>'+esc(c.t)+'</td><td>'+(c.d==null?'–':c.d)+'</td><td>'+c.n+'</td><td>'+mfmt(c.m,0)+' $</td><td class="pnl '+(c.u>=0?'up':'dn')+'">'+dus(c.u)+'</td></tr>'}).join('')+'</table>';
+h+=kl;h+='<h4>Spreads'+ic('Spread')+'</h4>'+St.map(function(s,i){var ic=St.some(function(t){return t!==s&&t.sym===s.sym&&t.exp===s.exp&&t.cd&&s.cd&&t.r!==s.r}),g=DGR[s.sh.id],pc=s.maxP>0?s.u/s.maxP*100:0;return '<div class="srow"><span>'+esc(s.sym)+' '+esc(s.nm)+(ic?' (Iron Condor)':'')+' '+s.lo.k+'/'+s.hi.k+' ×'+s.n+'<small>'+esc(s.ed?s.ed.t:'?')+(s.ed&&s.ed.d!=null?' · in '+s.ed.d+' Tagen':'')+' · '+mfmt(pc,0)+' % vom max. Gewinn'+(g&&typeof g.delta==='number'?' · Short-Delta '+mfmt(Math.abs(g.delta),2):'')+dbe(s)+'</small></span><span style="text-align:right"><span class="pnl '+(s.u>=0?'up':'dn')+'">'+dus(s.u)+'</span>'+(s.cd?'<br><button class="link" data-roll="'+i+'">Rollen</button>':'')+'</span></div>'}).join('');
+h+='<h4>Earnings-Termine</h4><p class="hint">Soweit IBKR schon eine Vorschau hat, trägt die Seite den Termin selbst ein. Fehlt er, trage ihn ein. Die Seite warnt, wenn die Earnings vor einem Verfall liegen.</p>'+Object.keys(syms).filter(function(s){return ['SPY','QQQ','IWM','VIX'].indexOf(s)<0}).sort().map(function(s){return '<label class="ck" style="margin:6px 0"><span style="min-width:64px">'+esc(s)+'</span><input type="date" data-earn="'+esc(s)+'" value="'+esc(ernDate(s))+'" style="width:auto"></label>'}).join('');
 h+='<p class="hint">Warnungen sind allgemeine Richtwerte: Take Profit ab 50 % des maximalen Gewinns, Stop-Loss-Kandidat ab 2× Prämie, Short-Delta ab 0,30, Verfall in 21 Tagen oder weniger. Greeks kommen von IBKR, für VIX-Optionen gibt es keine. Aktien, ETFs und Covered Calls sind im maximalen Verlust nicht enthalten. Keine Anlageberatung.</p></div>';
 el.innerHTML=h}
 function rollFill(s){if(!s)return;var set=function(i,v){document.getElementById(i).value=v};set('ro10',s.r);set('ro1',s.cr.toFixed(2));set('ro2',s.close.toFixed(2));set('ro3','');set('ro4',s.w);set('ro5',s.w);set('ro7',s.n);set('ro8',100);set('ro9',s.sh.k);document.getElementById('rolbl').textContent='Roll für '+s.sym+' '+s.nm+' '+s.lo.k+'/'+s.hi.k+' ('+(s.ed?s.ed.t:'?')+'). Trage die neue Prämie aus der Optionskette ein.';rcalc()}
@@ -974,6 +1050,7 @@ DB=true;btn.disabled=true;st.textContent='Lade …';
 try{var rs=await Promise.all([dget(mcp),dmget(mcp).catch(function(){return null})]),p=rs[0]&&rs[0].payload,q=rs[1]&&rs[1].payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(x){p=null}}if(typeof q==='string'){try{q=JSON.parse(q)}catch(x){q=null}}if(!p||!Array.isArray(p.positions))throw {code:'upstream_error'};
 DPOS=p.positions;DGR={};
 try{var ids=p.positions.filter(function(x){return x.asset_class==='OPT'&&String(x.contract_description).indexOf('@CBOE')<0}).map(function(x){return x.contract_id+'@SMART'});if(ids.length){var gr=await mcp.callTool(MS,'get_price_snapshot',{contract_id_exs:ids.slice(0,100),market_data_names:['option_greeks']},{cache:false}),gp=gr&&gr.payload;if(typeof gp==='string'){try{gp=JSON.parse(gp)}catch(x){gp=null}}if(gp&&typeof gp==='object')Object.keys(gp).forEach(function(k){var v=gp[k]&&gp[k]['option-greeks'];if(v&&typeof v.delta==='number')DGR[parseInt(k,10)]=v})}}catch(x){}
+DPX={};DEARN={};DCH={};try{await dext(p.positions)}catch(x){}
 ddraw(p.positions);dmdraw(q&&typeof q==='object'?q:null);drisk();DOK=true;st.textContent='Abgerufen um '+new Date().toLocaleTimeString('de-DE')+'. Nur gelesen, nichts gespeichert.'}
 catch(e){st.textContent=merr(e&&e.code)}
 DB=false;btn.disabled=false}
@@ -1043,6 +1120,28 @@ g(['Bid-Ask-Spread','Bid-Ask-Spreads'],'Bid-Ask-Spread','Der Abstand zwischen Ka
 g('Multiplikator','Multiplikator','Ein Optionskontrakt umfasst meist 100 Aktien. Der Multiplikator rechnet den Optionspreis in Dollar um.');
 g('MES','MES','Micro E-mini S&P 500 Future: 5 $ je Indexpunkt.');
 g('ES','ES','E-mini S&P 500 Future: 50 $ je Indexpunkt.');
+g('QQQ','QQQ','ETF auf den Nasdaq 100, also die 100 größten Nicht-Finanzwerte der Nasdaq, stark von Technologie geprägt. Gut handelbare Optionen.');
+g('IWM','IWM','ETF auf den Russell 2000, den Index kleinerer US-Unternehmen. Gilt als Gradmesser für Risikobereitschaft und die Breite des Marktes.');
+g('DAX','DAX 40','Deutscher Aktienindex mit den 40 größten börsennotierten Unternehmen. Optionen laufen an der Eurex und werden in Euro abgerechnet.');
+g('GLD','GLD','ETF, der den Goldpreis abbildet (rund ein Zehntel einer Feinunze je Anteil). Gold gilt als Krisenwährung und steigt oft bei fallenden Zinsen, schwachem Dollar oder Angst im Markt.');
+g('SLV','SLV','ETF, der den Silberpreis abbildet. Silber schwankt stärker als Gold, weil es auch in der Industrie gebraucht wird.');
+g('USO','USO','ETF auf den Rohölpreis (WTI-Futures). Steigendes Öl belastet oft Verbraucher und treibt die Inflationserwartung. Der ETF kann wegen der Rollkosten vom Ölpreis abweichen.');
+g('UUP','UUP','ETF auf den US-Dollar gegen einen Korb wichtiger Währungen. Ein starker Dollar belastet oft Rohstoffe und Aktien großer internationaler Konzerne.');
+g('TNX','10-jährige US-Zinsen','Rendite der 10-jährigen US-Staatsanleihe in Prozent. Steigende Zinsen belasten oft Aktien, besonders Wachstumswerte. Der Wert ist die Rendite, nicht ein Kurs. IBKR liefert ihn zehnfach, die Seite rechnet das um.');
+g('DIA','DIA (Dow Jones)','ETF auf den Dow Jones Industrial Average, 30 große US-Konzerne. Der Index ist kursgewichtet, nicht nach Marktwert. Der ETF kostet etwa ein Hundertstel des Indexstands.');
+g('ESTX50','Euro Stoxx 50','Index der 50 größten Unternehmen im Euroraum. Optionen und Futures laufen an der Eurex und werden in Euro abgerechnet. Die Daten kommen bei IBKR oft verzögert.');
+g('IBIT','IBIT (Bitcoin)','ETF von iShares, der den Bitcoin-Preis abbildet. So kannst du Bitcoin mit normalen Aktienoptionen handeln. Der Kurs schwankt stark und läuft nur zu US-Börsenzeiten.');
+g('BTC','Bitcoin (BTC)','Der Bitcoin-Kurs in US-Dollar. Die Seite nimmt den Perpetual-Future BTCUSDT von Bitunix, der rund um die Uhr gehandelt wird. Der Kurs weicht leicht vom Spotpreis ab. Die Tagesveränderung bezieht sich auf die letzten 24 Stunden.');
+g('Max. Verlust','Max. Verlust','Der größte Verlust, den deine Optionspositionen zusammen haben können: bei Spreads Spreadbreite minus Prämie, bei gekauften Optionen die bezahlte Prämie. Aktien und Covered Calls sind nicht enthalten.');
+g('Margin-Auslastung','Margin-Auslastung','Maintenance Margin geteilt durch Nettoliquidation, in Prozent. Je höher der Wert, desto weniger Spielraum hast du. Dein eigenes Limit stellst du darunter ein. Der Strich im Balken zeigt es.');
+g('Verfügbare Mittel','Verfügbare Mittel','Geld, das du für neue Positionen einsetzen kannst, ohne die Margin-Anforderung deines Brokers zu überschreiten.');
+g('Klumpenrisiko','Klumpenrisiko','Zeigt, wie stark dein maximaler Verlust auf einzelne Titel konzentriert ist. Ein hoher Anteil heißt: Ein einzelnes Ereignis, etwa Earnings, kann viel kosten. Ab etwa 25 % in einem Titel ist es stark gebündelt.');
+g('Verfallskalender','Verfallskalender','Zeigt, an welchen Tagen deine Optionen auslaufen. Positionen mit wenigen Tagen Restlaufzeit reagieren stark auf Kursbewegungen. Viele Verfälle am selben Tag bündeln das Risiko.');
+g('Depot-Warnungen','Warnungen im Depot','Allgemeine Richtwerte, keine Handelssignale: Take Profit ab 50 % des maximalen Gewinns, Stop-Loss-Kandidat bei 2× erhaltener Prämie, Short-Delta ab 0,30, weniger als 21 Tage bis Verfall, Kurs nahe am Short-Strike, Earnings vor dem Verfall, hohe Margin-Auslastung.');
+g('Depot-Delta','Delta des Depots','Summe der Deltas aller Optionen, umgerechnet in Aktien. +100 heißt: Dein Optionsdepot verhält sich wie 100 gekaufte Aktien. Positiv ist bullisch, negativ bärisch. Der Dollarwert darunter zeigt grob, was eine Marktbewegung von 1 % bringt oder kostet.');
+g('Depot-Theta','Theta des Depots','Wie viel Zeitwert dein Optionsdepot pro Tag gewinnt (positiv) oder verliert (negativ). Verkäufer von Optionen haben meist positives Theta, Käufer negatives.');
+g('Depot-Vega','Vega des Depots','Wie stark sich dein Ergebnis ändert, wenn die implizite Volatilität um einen Punkt steigt. Negativ heißt: Du verlierst bei steigender Volatilität. Das ist typisch für Verkäufer von Optionen.');
+g('Tagesbewegung','Tagesbewegung','Wie sich der Kurs des Basiswerts seit dem Schlusskurs des Vortags verändert hat, in Prozent und in Währung je Aktie. „Position heute“ ist dein Gewinn oder Verlust aus allen Positionen auf diesen Basiswert an diesem Tag.');
 g('SPX','SPX','S&P 500 Index. SPX-Optionen sind europäisch und werden in bar abgerechnet.');
 g('XSP','XSP','Mini-SPX: ein Zehntel der Größe des SPX.');
 g(['Hedge','Hedging'],'Hedging','Absicherung: Eine Gegenposition begrenzt das Risiko bestehender Positionen, kostet aber meist Prämie.');
@@ -1082,7 +1181,7 @@ var SFB='https://raw.githubusercontent.com/BayTek1982/coin-scanner/main/data/mor
 try{sfx().then(function(j){if(j){SA=j;sdraw()}}).catch(function(){})}catch(e){}
 function sdraw(p){p=p||SM;if(arguments[0])SM=arguments[0];var g9=p['322592334@CBOE'],g3=p['47511905@CBOE'],gv=p['13455763@CBOE'],gw=p['105068053@CBOE'];function L(e){return e&&e.last&&typeof e.last.price==='number'?e.last.price:null}var v9=L(g9),v3=L(g3),v=L(gv),vv=L(gw),h='';
 var curve=(v!=null&&v3!=null)?(v3>v?'ok':'bad'):null,r9=(v9!=null&&v)?v9/v:null;
-h+='<div class="mc '+(curve==='ok'?'up':curve==='bad'?'dn':'')+'"><h4>VIX-Kurve'+ic('VIX-Kurve')+'<small>VIX3M gegen VIX</small></h4><div class="mp">'+(curve?(curve==='ok'?'Contango':'Backwardation'):'–')+'</div><div class="mchg '+(curve==='ok'?'up':curve==='bad'?'dn':'')+'">'+(v3!=null?'VIX3M '+mfmt(v3,2)+(v!=null?' · VIX '+mfmt(v,2):''):'Live-Daten nötig')+'</div><div class="ms">'+(curve==='ok'?'Normalfall, ruhiges Umfeld':curve==='bad'?'Stress: kurze Laufzeiten teurer':'')+'</div></div>';
+h+=SVIX;h+='<div class="mc '+(curve==='ok'?'up':curve==='bad'?'dn':'')+'"><h4>VIX-Kurve'+ic('VIX-Kurve')+'<small>VIX3M gegen VIX</small></h4><div class="mp">'+(curve?(curve==='ok'?'Contango':'Backwardation'):'–')+'</div><div class="mchg '+(curve==='ok'?'up':curve==='bad'?'dn':'')+'">'+(v3!=null?'VIX3M '+mfmt(v3,2)+(v!=null?' · VIX '+mfmt(v,2):''):'Live-Daten nötig')+'</div><div class="ms">'+(curve==='ok'?'Normalfall, ruhiges Umfeld':curve==='bad'?'Stress: kurze Laufzeiten teurer':'')+'</div></div>';
 h+='<div class="mc '+(r9==null?'':r9<1?'up':'dn')+'"><h4>VIX9D'+ic('VIX9D')+'<small>9-Tage-Volatilität</small></h4><div class="mp">'+(v9!=null?mfmt(v9,2):'–')+'</div><div class="mchg '+(r9==null?'':r9<1?'up':'dn')+'">'+(r9!=null?'VIX9D/VIX: '+mfmt(r9,2):'Live-Daten nötig')+'</div><div class="ms">'+(r9==null?'':r9<1?'Kurzfristig ruhiger als 30 Tage':'Kurzfristig unruhiger als 30 Tage')+'</div></div>';
 h+=smi('fg','Fear &amp; Greed (CNN)','Fear & Greed','0–100','0 = Angst, 100 = Gier')+smi('pc','Put/Call (CNN)','Put/Call','z. B. 0,85','Puts zu Calls')+smi('mm','Percent of Stocks (MMFI)','MMFI','0–100','% über 50-Tage-Linie');
 var el=document.getElementById('sgrid');if(!el)return;
@@ -1093,7 +1192,116 @@ var res=kn<4?'Für das Ergebnis fehlen Live-Daten.':ok===4?'Alle vier Signale gr
 document.getElementById('schk').innerHTML='<div style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><h4 style="margin:0 0 6px">Volatilitäts-Check</h4>'+c+'<p style="margin:10px 0 4px;font-weight:600">'+res+'</p><p style="margin:0;font-size:13px;color:var(--muted)">Eigene Richtwerte, keine Handelsempfehlung.</p></div>'}
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.dataset&&t.dataset.s&&t.closest('#sgrid')){SD[t.dataset.s]=t.value;SD.ts[t.dataset.s]=new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});ssave()}});
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.dataset&&t.dataset.s&&t.closest('#sgrid'))sdraw()});
-var _md=mdraw;mdraw=function(p){_md(p);sdraw(p)};sload();sdraw({});
+var SVIX='';var _md=mdraw;mdraw=function(p){_md(p);var c=[].slice.call(document.querySelectorAll('#mgrid .mc')).filter(function(x){var hh=x.querySelector('h4');return hh&&hh.firstChild&&(hh.firstChild.textContent==='VIX'||hh.firstChild.textContent==='VVIX')});SVIX=c.map(function(x){return x.outerHTML}).join('');c.forEach(function(x){x.remove()});sdraw(p)};sload();sdraw({});
+
+var IBM=null;
+async function ibc(tool,input){if(!IBM){if(!(window.claude&&window.claude.use))throw {code:'not_granted'};IBM=await window.claude.use('mcp')}if(!IBM)throw {code:'not_granted'};var r;try{r=await IBM.callTool(MS,tool,input,{cache:false})}catch(e){if(e&&e.retryable){await new Promise(function(x){setTimeout(x,Math.min(e.retryAfterMs||2000,5000))});r=await IBM.callTool(MS,tool,input,{cache:false})}else throw e}var p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(x){p=null}}if(!p||typeof p!=='object')throw {code:'upstream_error'};return p}
+async function ibcid(sym){var p=await ibc('search_contracts',{query:sym}),a=(p.results||[]).filter(function(x){return x.symbol===sym&&x.underlying_contract_id&&(x.sections||[]).some(function(z){return z.security_type==='STK'})}),u=a.filter(function(x){return x.country_code==='US'})[0]||a[0];if(!u)throw {code:'no_symbol'};return u.underlying_contract_id}
+function ibe(e){var c=e&&e.code;return c==='no_symbol'?'Symbol nicht gefunden.':merr(c)}
+function symv(id){return document.getElementById(id).value.trim().toUpperCase().replace(/[^A-Z0-9.-]/g,'')}
+var ELB=false;
+async function elive(){var st=document.getElementById('elst'),b=document.getElementById('elive'),sy=symv('es');if(!sy){st.textContent='Bitte zuerst ein Symbol eintragen.';return}if(ELB)return;ELB=true;b.disabled=true;st.textContent='Lade …';
+try{var id=await ibcid(sy),p=await ibc('get_price_snapshot',{contract_id:id,market_data_names:['last','implied_vol_underlying','implied_volatility_percentile','historical_vol','top_status']}),l=p.last&&p.last.price,iv=p['implied-vol-underlying']&&p['implied-vol-underlying'].annual_iv,ip=p['implied-volatility-percentile']||{},hv=p['historical-vol']&&p['historical-vol'].annual_pct,s=p['top-status']&&p['top-status'].status;
+if(typeof l!=='number')throw {code:'upstream_error'};
+document.getElementById('ek').value=String(Math.round(l*100)/100);if(typeof iv==='number'&&iv>0)document.getElementById('ev').value=String(Math.round(iv*1000)/10);ecalc();
+var q=function(x){return typeof x==='number'?mfmt(x*100,0)+' %':'–'};
+st.textContent=sy+': Kurs '+mfmt(l,2)+(typeof iv==='number'?', IV '+mfmt(iv*100,1)+' %':', keine IV verfügbar')+'. IV-Perzentil: 13 Wochen '+q(ip.high_13w)+', 26 Wochen '+q(ip.high_26w)+', 52 Wochen '+q(ip.high_52w)+(typeof hv==='number'?'. Historische Vola '+mfmt(hv*100,1)+' %':'')+'. Status: '+mstat(s)+'. Der IV Rank wird von IBKR nicht geliefert.'}
+catch(e){st.textContent=ibe(e)}
+ELB=false;b.disabled=false}
+document.getElementById('elive').addEventListener('click',elive);
+function ncdf(x){var t=1/(1+0.2316419*Math.abs(x)),dd=0.3989423*Math.exp(-x*x/2),pp=dd*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-pp:pp}
+function nsinv(q){var a=-8,b=8,m,i;for(i=0;i<60;i++){m=(a+b)/2;if(ncdf(m)<q)a=m;else b=m}return (a+b)/2}
+function optsim(c,l,idx,S,dt,dte){var n=c.length,w=30,i,r=[],mu=0,v=0;if(idx<w+1)return null;for(i=idx-w;i<idx;i++)r.push(Math.log(c[i]/c[i-1]));r.forEach(function(x){mu+=x});mu/=r.length;r.forEach(function(x){v+=(x-mu)*(x-mu)});var sg=Math.sqrt(v/(r.length-1))*Math.sqrt(252),T=dte/365,rf=0.04;if(!(sg>0))return null;var d1=nsinv(1-dt),K=S*Math.exp(-(d1*sg*Math.sqrt(T)-(rf+sg*sg/2)*T)),e=idx+Math.round(dte*5/7);if(e>=n)return {K:K,sg:sg,ok:null,tc:null};var tc=false,j;for(j=idx;j<=e;j++)if(l[j]<=K){tc=true;break}return {K:K,sg:sg,ok:c[e]>K,tc:tc}}
+function btrun(d,mv,tpf,hold,dt,dte){var o=d.open,h=d.high,l=d.low,c=d.close,n=c.length,N=5,i,k,j,ph=[],pl=[],tr=[],lastExit=-1;
+function isH(i){for(var a=i-N;a<=i+N;a++)if(h[a]>h[i])return false;return true}
+function isL(i){for(var a=i-N;a<=i+N;a++)if(l[a]<l[i])return false;return true}
+for(i=N;i<n-N;i++){if(isH(i))ph.push(i);if(isL(i))pl.push(i)}
+ph.forEach(function(p){var q=-1;pl.forEach(function(x){if(x<p&&x>=p-60)q=x});if(q<0)return;var m=l[q];for(k=q;k<=p;k++)if(l[k]<m)return;var H=h[p],L=l[q],R=H-L;if(R/L*100<mv)return;var z=H-0.618*R,conf=p+N,idx=-1,en=0;
+for(j=conf+1;j<=Math.min(conf+30,n-1);j++){if(h[j]>H||l[j]<=L)break;if(l[j]<=z){idx=j;en=Math.min(o[j],z);break}}
+if(idx<0||idx<=lastExit||en<=L)return;var risk=en-L,tp=L+tpf*R,ex=0,why='Zeit',kk=Math.min(idx+hold,n-1);
+for(k=idx;k<=kk;k++){if(l[k]<=L){ex=Math.min(o[k],L);why='Stop';break}if(k>idx&&h[k]>=tp){ex=Math.max(o[k],tp);why='Ziel';break}}
+if(why==='Zeit'){ex=c[kk];k=kk}
+var h45=null;if(idx+45<n){h45=true;for(j=idx;j<=idx+45;j++)if(l[j]<=L){h45=false;break}}
+tr.push({d:d.time[idx].slice(0,10),en:en,ex:ex,why:why,r:(ex-en)/risk,days:k-idx,h45:h45,L:L,o:optsim(c,l,idx,en,dt,dte)});lastExit=k});
+return tr}
+function dde(s){return s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)}
+var BTB=false;
+async function btgo(){var st=document.getElementById('btst'),b=document.getElementById('btgo'),out=document.getElementById('btr'),sy=symv('bts');if(!sy){st.textContent='Bitte ein Symbol eintragen.';return}if(BTB)return;BTB=true;b.disabled=true;out.innerHTML='';st.textContent='Lade Kurshistorie …';
+try{var id=await ibcid(sy),d=await ibc('get_price_history',{contract_id:id,security_type:'STK',period:document.getElementById('btp').value,step:'ONE_DAY',outside_rth:false});
+if(!d.time||d.time.length<100)throw {code:'upstream_error'};
+var mv=+document.getElementById('btm').value||10,tpf=+document.getElementById('btt').value,hold=Math.max(5,Math.round(+document.getElementById('bth').value||40)),dt=Math.min(0.5,Math.max(0.02,+document.getElementById('btd').value||0.15)),dl=Math.max(7,Math.round(+document.getElementById('btl').value||45)),tr=btrun(d,mv,tpf,hold,dt,dl),n=tr.length;
+st.textContent=sy+': '+d.time.length+' Tageskerzen von '+dde(d.time[0])+' bis '+dde(d.time[d.time.length-1])+'.';
+if(!n){out.innerHTML='<p>Keine Setups gefunden. Versuche eine kleinere Mindestbewegung oder einen längeren Zeitraum.</p>';BTB=false;b.disabled=false;return}
+var w=tr.filter(function(x){return x.r>0}).length,tg=tr.filter(function(x){return x.why==='Ziel'}).length,sp=tr.filter(function(x){return x.why==='Stop'}).length,zt=n-tg-sp,sum=0,dy=0;tr.forEach(function(x){sum+=x.r;dy+=x.days});
+var hv=tr.filter(function(x){return x.h45!==null}),hh=hv.filter(function(x){return x.h45}).length,pc=function(a,b){return b?mfmt(a/b*100,0)+' %':'–'};
+var h='<div class="sck"><span>Setups mit Einstieg</span><b>'+n+'</b></div><div class="sck"><span>Ziel erreicht</span><b class="up">'+tg+' ('+pc(tg,n)+')</b></div><div class="sck"><span>Stop am Tief</span><b class="dn">'+sp+' ('+pc(sp,n)+')</b></div><div class="sck"><span>Ausstieg nach Zeit</span><b>'+zt+'</b></div><div class="sck"><span>Gewinner insgesamt</span><b>'+pc(w,n)+'</b></div><div class="sck"><span>Ø Ergebnis je Trade (in R)</span><b class="'+(sum>=0?'up':'dn')+'">'+mfmt(sum/n,2)+'</b></div><div class="sck"><span>Summe (in R)</span><b class="'+(sum>=0?'up':'dn')+'">'+mfmt(sum,1)+'</b></div><div class="sck"><span>Ø Haltedauer</span><b>'+mfmt(dy/n,0)+' Tage</b></div><div class="sck"><span>Tief hielt 45 Tage (für Bull Put Spreads)</span><b>'+(hv.length?hh+' von '+hv.length+' ('+pc(hh,hv.length)+')':'–')+'</b></div>';
+var os=tr.filter(function(x){return x.o&&x.o.ok!==null}),ow=os.filter(function(x){return x.o.ok}).length,ot=os.filter(function(x){return x.o.tc}).length,ob=os.filter(function(x){return x.o.K<x.L}).length,ds=0,dsn=0;tr.forEach(function(x){if(x.o){ds+=(x.en-x.o.K)/x.en*100;dsn++}});
+h+='<h4 style="margin:14px 0 4px">Short Put mit Delta '+mfmt(dt,2)+' und '+dl+' Tagen Laufzeit (Schätzung)</h4><div class="sck"><span>Short Put verfiel wertlos</span><b class="up">'+(os.length?ow+' von '+os.length+' ('+pc(ow,os.length)+')':'–')+'</b></div><div class="sck"><span>Strike zwischendurch berührt</span><b>'+(os.length?pc(ot,os.length):'–')+'</b></div><div class="sck"><span>Strike lag unter dem Tief der Bewegung</span><b>'+(os.length?pc(ob,os.length):'–')+'</b></div><div class="sck"><span>Ø Abstand Strike zum Kurs</span><b>'+(dsn?mfmt(ds/dsn,1)+' %':'–')+'</b></div><p class="hint" style="margin:6px 0 0">Schätzung mit der Volatilität der letzten 30 Tage vor dem Einstieg statt der damaligen IV, Zins 4 %. Ohne echte Optionspreise, ohne Prämie und ohne Spread. Es zählt nur, ob der Kurs am Verfall über dem Strike schloss. Ohne den gekauften Schutz-Put.</p>';
+h+='<p style="margin:10px 0 4px;font-weight:600">'+(n<20?'Nur '+n+' Setups: sehr wenig Aussagekraft.':'Ergebnis über '+n+' Setups.')+'</p><p class="hint" style="margin:0 0 8px">R ist das Risiko je Trade: Abstand vom Einstieg zum Tief der Bewegung. +1 R heißt, der Gewinn war so groß wie das Risiko. Ohne Gebühren, Slippage und Dividenden. Einstieg zum Limit am 61,8-%-Level, bei Stop und Ziel am selben Tag gilt der Stop. Vergangene Ergebnisse sind keine Garantie.</p>';
+h+='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;color:var(--muted)"><th>Einstieg</th><th>Kurs</th><th>Ausstieg</th><th>Grund</th><th>R</th></tr>';
+tr.slice(-10).reverse().forEach(function(x){h+='<tr style="border-top:1px solid var(--line)"><td>'+dde(x.d)+'</td><td>'+mfmt(x.en,2)+'</td><td>'+mfmt(x.ex,2)+'</td><td>'+x.why+'</td><td style="color:var(--'+(x.r>=0?'gain':'loss')+')">'+mfmt(x.r,2)+'</td></tr>'});
+out.innerHTML=h+'</table><p class="hint">Gezeigt sind die letzten 10 Trades.</p>'}
+catch(e){st.textContent=ibe(e)}
+BTB=false;b.disabled=false}
+document.getElementById('btgo').addEventListener('click',btgo);
+var _tb=tab;tab=function(t){document.getElementById('tab-b').hidden=t!=='b';_tb(t)};
+
+var DC={stand:'',zus:'',pts:[],reg:[]};
+function dcdraw(){
+ var e=function(id,h){document.getElementById(id).innerHTML=h};
+ e('dcst',DC.stand?'<div class="tpst" style="border-color:var(--line);background:var(--surface)">Stand: '+DC.stand+'</div>':'<div class="tpst">Noch keine Auswertung vorhanden. Tippe auf „Depot jetzt prüfen“, die Auswertung dauert ca. 3 bis 5 Minuten, danach die Seite neu laden.</div>');
+ e('dczus',DC.zus?'<p>'+DC.zus+'</p>':'<p class="hint">–</p>');
+ e('dcpts',DC.pts.length?DC.pts.map(function(o){return '<div class="dci '+o.l+'"><h4>'+(o.l==='r'?'Dringend: ':o.l==='g'?'Beobachten: ':'In Ordnung: ')+o.t+'</h4><p>'+o.x+'</p></div>'}).join(''):'<p class="hint">–</p>');
+ e('dcreg',DC.reg.length?DC.reg.map(function(x){return '<span class="tpn">'+x+'</span>'}).join(''):'<p class="hint">–</p>');
+}
+document.getElementById('dcbtn').addEventListener('click',async function(){var b=this,m=document.getElementById('dcmsg'),mcp=null;b.disabled=true;try{mcp=await window.claude.use('mcp')}catch(e){}
+if(!mcp){m.textContent='Nur im Claude-Link verfügbar. Schreibe sonst im Chat: Depot-Check aktualisieren';b.disabled=false;return}
+try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:'trig_01AMJ1zRw58s5WxPvnfNhdLB'});m.textContent='Gestartet. Claude prüft jetzt dein Depot, das dauert ca. 3 bis 5 Minuten. Danach die Seite neu laden.'}catch(e){var c=e&&e.code;m.textContent=c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'Bitte die Freigabe für „Claude Code Remote“ erlauben und noch einmal tippen.':c==='server_not_connected'||c==='needs_reauth'?'Claude Code Remote ist nicht verbunden (claude.ai, Einstellungen, Konnektoren).':'Start nicht möglich ('+(c||'Fehler')+').'}
+setTimeout(function(){b.disabled=false},8000)});
+var _tx=tab;tab=function(t){_tx(t)};
+
+(function(){var d=document.getElementById('tab-d'),bar=document.getElementById('dsub'),w=document.getElementById('dcw');
+function sub(x){var c=x==='c';[].slice.call(d.children).forEach(function(n){if(n===bar)return;if(n===w){n.hidden=!c}else{if(c){n.setAttribute('data-dh',n.hidden?'1':'0');n.hidden=true}else if(n.getAttribute('data-dh')!==null){n.hidden=n.getAttribute('data-dh')==='1';n.removeAttribute('data-dh')}}});
+[].slice.call(bar.children).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===x))});if(c)dcdraw()}
+bar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)sub(b.dataset.s)});
+})();
+
+var DP={date:'2026-12-09',stand:'9. Dezember 2026, ca. 16:00 Uhr',vix:21.8,
+lage:['US-Börsen starten vor dem Fed-Entscheid leicht im Plus: S&amp;P 500 gegen 15:52 Uhr bei rund 7.277 (+0,3 %), Nasdaq Composite rund 24.063 (+0,2 %), Dow rund 50.951 (+0,4 %). Gestern drehten die Indizes nach einem Minus am Morgen ins Plus; am Montag hatte der S&amp;P 500 bei 7.222 geschlossen (-1,0 %).','VIX zuletzt rund 21,8 (erhöht, Fed-Tag), Rendite der zehnjährigen US-Anleihe knapp unter 5 % (rund 4,98 %), Gold rund 3.810 $, US-Öl (WTI) rund 83 $. Einen aktuellen Dollar-Index habe ich nicht gefunden.','Fed: Eine Zinserhöhung um 0,25 Punkte auf 4,00 bis 4,25 % gilt als sicher (CME FedWatch rund 95 %, alle 93 befragten Ökonomen einer Reuters-Umfrage erwarten +0,25). Entscheidend sind Dot Plot und der Ton von Fed-Chef Warsh.','Techwerte uneinheitlich: Nvidia (+2 %) muss noch heute seinen verspäteten Quartalsbericht (10-Q) einreichen, Micron rund +8 %, Microsoft rund -2 %. Lululemon fiel nachbörslich rund 6 % nach gesenkter Jahresprognose.'],
+term:['<b>Heute 20:00 Uhr</b> Fed-Zinsentscheid mit neuen Projektionen (Dot Plot), <b>20:30 Uhr</b> Pressekonferenz von Fed-Chef Warsh. US-Handel läuft bis 22:00 Uhr.','<b>Heute nach US-Börsenschluss</b> Quartalszahlen von Broadcom und Adobe. Der Optionsmarkt preist bei beiden rund 10 % Bewegung bis Freitag ein (Quelle: Techi, Stand gestern).','<b>Heute bis Börsenschluss</b> Frist für Nvidias verspäteten Quartalsbericht (10-Q). Ein weiterer Aufschub könnte Strafen und Unsicherheit bringen.','<b>Donnerstag 14:30 Uhr</b> US-Verbraucherpreise November. Prognosen laut Vorschauberichten: Gesamtindex etwa unverändert zum Vormonat (Benzin fällt), Kernrate rund +0,3 %. Die Zahlen kommen nach dem Fed-Entscheid.'],
+news:[['US-Börsen drehen ins Plus: Fed-Entscheid und Nvidia-Bericht im Fokus','Investing.com','https://www.investing.com/news/stock-market-news/us-stock-futures-dip-with-fed-rate-hike-nvidia-filing-in-focus-5075119'],['Börsenticker Mittwoch 9. Dezember: Dow, S&amp;P 500, Nasdaq vor dem Zinsentscheid','Yahoo Finance','https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html'],['Wall Street Woche: Fed-Zinsausblick testet die fragile Erholung','Reuters via Kitco','https://www.kitco.com/news/off-the-wire/2026-12-04/wall-st-week-ahead-fed-interest-rate-outlook-set-test-us-stock-markets'],['Broadcom und Adobe: Optionsmarkt preist Bewegungen von rund 10 % ein','Techi','https://www.techi.com/broadcom-adobe-earnings-options-implied-moves-december-9/'],['Marktupdate zur Eröffnung: Tech führt die Erholung vor der erwarteten Zinserhöhung','Charles Schwab','https://www.schwab.com/learn/story/stock-market-update-open']],
+day:[
+{t:'Fed-Tag: vor 20:00 Uhr nichts Neues mit kurzer Laufzeit eröffnen',tg:['0DTE','Warnung'],w:1,x:'Der Zinsentscheid kommt um 20:00 Uhr, danach sind schnelle Ausschläge in beide Richtungen möglich. Kurzlaufende Short-Strangles oder Iron Condors davor sind eine Wette auf „kaum Bewegung“. Auch ein 1-Tages-Condor, der heute Abend eröffnet wird, läuft durch die Inflationszahlen am Donnerstag um 14:30 Uhr.',r:'Wer handeln will, schaut erst nach der Pressekonferenz (ab ca. 21:00 Uhr), wie sich VIX und Index setzen. Kein Short-Strangle vor Fed oder CPI.'},
+{t:'Nach den Inflationszahlen: 0DTE Put Credit Spread auf SPX',tg:['0DTE','defined risk'],s:1,x:'Erst Donnerstag nach den Verbraucherpreisen (ab ca. 15:30 Uhr), wenn sich der Markt beruhigt hat und der VIX fällt: Put Credit Spread mit Short-Put bei Delta 0,10 bis 0,15, außerhalb des Tages-Expected-Move, Flügel schmal wählen.',r:'Expected Move des Tages vorher im Tab „Expected Move“ oder per Straddle prüfen. Maximalverlust = Flügelbreite minus Prämie. Gewinn bei etwa 50 % der Prämie nehmen, vorab festes Tageslimit setzen. Bei neuer Schwäche nach den Zahlen nicht einsteigen.'},
+{t:'Earnings-Reaktion Broadcom oder Adobe: erst nach dem Gap, mit definiertem Risiko',tg:['Earnings','IV-Crush'],x:'Nach den Zahlen fällt die implizite Volatilität meist stark. Ab Donnerstag kann ein Put Credit Spread (Short-Put bei Delta 0,10 bis 0,20, möglichst außerhalb der eingepreisten rund 10 %) mit 7 bis 14 Tagen Laufzeit eine Idee sein, wenn die Aktie nach dem Kurssprung Halt findet.',r:'Nicht vor den Zahlen einsteigen: Das Gap-Risiko ist bei beiden Titeln hoch. Eingepreisten Move und aktuelle Kette im Broker selbst prüfen, nur mit definiertem Risiko und kleiner Größe.'}],
+swing:[
+{t:'Put Credit Spread SPX oder SPY, 30 bis 45 Tage',tg:['bullisch/neutral','Golden Zone'],s:1,x:'Bei VIX um 22 sind Prämien erhöht. Short-Put in deiner Golden Zone bei Delta 0,10 bis 0,20, Long-Put darunter zur Risikobegrenzung. Einstieg bevorzugt nach Fed-Entscheid und Inflationszahlen, wenn die größte Unsicherheit raus ist.',r:'IVP und Expected Move vorher prüfen (Faustregel: IVP über 50 spricht fürs Verkaufen). Gewinn bei etwa 50 % der Prämie nehmen, Rolltermin bei etwa 21 Tagen Restlaufzeit. Zinserhöhungszyklus und Rendite nahe 5 % sind ein Gegenwind für Aktien.'},
+{t:'Put Credit Spread auf QQQ, 35 bis 45 Tage',tg:['Tech','Delta 0,15'],s:1,x:'Chip- und KI-Werte sind nervös (Nvidia-Bericht, Broadcom-Zahlen). Wer Tech-Risiko verkaufen will, wartet die Reaktion auf Broadcom und Nvidias Bericht ab und wählt dann Short-Put bei Delta 0,10 bis 0,15 mit Long-Put als Schutz.',r:'Klumpenrisiko beachten: Hast du schon SPX- oder Tech-Puts im Depot, summiert sich das Delta (Tab Depot, „Depot-Delta“). Earnings großer Index-Schwergewichte innerhalb der Laufzeit einkalkulieren.'},
+{t:'Absicherung statt neuer Short-Puts: Put Debit Spread',tg:['Hedge'],w:1,x:'Falls der Dot Plot hawkisch überrascht (mehr Zinserhöhungen als erwartet) und die Rendite der Zehnjährigen klar über 5 % steigt, kann ein Put Debit Spread (30 bis 45 Tage, Long-Put etwas unter dem Markt) das Depot absichern.',r:'Siehe Tab „Hedging-Anleitung“. Eine Absicherung kostet Prämie, plane sie als Versicherung ein und lege das Budget vorher fest.'}]};
+function tpe(id,h){document.getElementById(id).innerHTML=h}
+function tpcard(o){return '<div class="tpi '+(o.w?'w':o.s?'s':'')+'"><h4>'+o.t+'</h4>'+o.tg.map(function(x){return '<span class="tg">'+x+'</span>'}).join('')+'<p>'+o.x+'</p><p><b>Worauf achten:</b> '+o.r+'</p></div>'}
+function tpvix(){var v=null;try{[].slice.call(document.querySelectorAll('#mgrid .mc')).forEach(function(c){var h=c.querySelector('h4');if(h&&h.firstChild&&String(h.firstChild.textContent).trim()==='VIX'){var m=c.querySelector('.mp');var n=m&&parseFloat(m.textContent.replace(/\./g,'').replace(',','.'));if(isFinite(n))v=n}})}catch(e){}return v}
+function tpdraw(){
+ var d=new Date(),iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+ tpe('tpst',iso!==DP.date?'<div class="tpst">Achtung: Dieser Tagesplan ist vom '+DP.date.split('-').reverse().join('.')+' und nicht von heute. Bitte Claude im Chat um die Aktualisierung bitten („Tagesplan aktualisieren“).</div>':'<div class="tpst" style="border-color:var(--line);background:var(--surface)">Stand: '+DP.stand+'</div>');
+ var lv=tpvix(),v=lv!=null?lv:DP.vix,reg=v<15?'niedrig: Prämien dünn, eher Spreads mit engeren Strikes oder abwarten':v<20?'normal: Standard-Setups möglich':v<30?'erhöht: Prämien attraktiver, Strikes weiter weg wählen, Positionsgröße im Rahmen halten':'hoch: nur mit definiertem Risiko und kleiner Größe';
+ tpe('tplive','<div><b>VIX '+(lv!=null?'(live)':'(Stand Tagesplan)')+'</b>'+v.toFixed(1).replace('.',',')+'</div><div><b>Einordnung</b>'+reg+'</div>');
+ tpe('tplage',DP.lage.map(function(x){return '<span class="tpn">'+x+'</span>'}).join(''));
+ tpe('tpterm',DP.term.map(function(x){return '<span class="tpn">'+x+'</span>'}).join(''));
+ tpe('tpnews',DP.news.map(function(n){return '<span class="tpn"><a href="'+n[2]+'" target="_blank" rel="noopener noreferrer">'+n[0]+'</a><small>'+n[1]+'</small></span>'}).join(''));
+ tpe('tpday',DP.day.map(tpcard).join(''));tpe('tpswing',DP.swing.map(tpcard).join(''));
+}
+document.getElementById('tpbtn').addEventListener('click',async function(){var b=this,m=document.getElementById('tpmsg'),mcp=null;b.disabled=true;try{mcp=await window.claude.use('mcp')}catch(e){}
+if(!mcp){m.textContent='Nur im Claude-Link verfügbar. Schreibe sonst im Chat: Tagesplan aktualisieren';b.disabled=false;return}
+try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:'trig_013FDyXhQydNWShPYEARmyGd'});m.textContent='Gestartet. Claude recherchiert jetzt, das dauert ca. 3 bis 5 Minuten. Danach die Seite neu laden.'}catch(e){var c=e&&e.code;m.textContent=c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'Bitte die Freigabe für „Claude Code Remote“ erlauben und noch einmal tippen.':c==='server_not_connected'||c==='needs_reauth'?'Claude Code Remote ist nicht verbunden (claude.ai, Einstellungen, Konnektoren).':'Start nicht möglich ('+(c||'Fehler')+'). Schreibe im Chat: Tagesplan aktualisieren'}
+setTimeout(function(){b.disabled=false},8000)});
+var _tt=tab;tab=function(t){document.getElementById('tab-t').hidden=t!=='t';_tt(t);if(t==='t')tpdraw()};
+var BTC={st:'load'};
+function btcCard(){var b=BTC,ok=b.last>0,cls=ok&&typeof b.pct==='number'?(b.pct>=0?'up':'dn'):'';return '<div class="mc '+cls+'" id="btc-card"><h4>BTC'+ic('BTC')+'<small>Bitcoin (Bitunix, 24 h)</small></h4><div class="mp">'+(ok?mfmt(b.last,0)+' <small>$</small>':'–')+'</div><div class="mchg '+cls+'">'+(ok&&typeof b.pct==='number'?(b.pct>=0?'+':'')+mfmt(b.pct,2)+' % in 24 h':b.st==='load'?'Lade …':'Veränderung: –')+'</div><div class="ms">'+(ok?'Echtzeit, rund um die Uhr · '+new Date(b.ts).toLocaleTimeString('de-DE'):b.st==='load'?'':'Nicht erreichbar. Im Claude-Link ist das normal, auf deiner Domain sollte es gehen.')+'</div></div>'}
+function btcdraw(){var g=document.getElementById('mgrid');if(!g)return;var o=document.getElementById('btc-card'),h=btcCard();if(o)o.outerHTML=h;else g.insertAdjacentHTML('beforeend',h)}
+async function btcload(){try{var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},8000),r=await fetch('https://fapi.bitunix.com/api/v1/futures/market/tickers?symbols=BTCUSDT',{signal:ctl.signal,cache:'no-store'});clearTimeout(tm);var j=await r.json(),d=j&&j.data&&(Array.isArray(j.data)?j.data[0]:j.data),l=d&&parseFloat(d.lastPrice||d.last),o=d&&parseFloat(d.open||d.open24h);if(!(l>0))throw 0;BTC={st:'ok',last:l,pct:o>0?(l-o)/o*100:null,ts:Date.now()}}catch(e){BTC={st:'err'}}btcdraw()}
+var _md2=mdraw;mdraw=function(p){_md2(p);btcdraw()};
+btcdraw();btcload();setInterval(function(){if(!document.hidden&&!document.getElementById('tab-m').hidden)btcload()},60000);
 function paintT(){document.querySelectorAll('.tile[data-i]').forEach(function(t){var x=S[+t.dataset.i];if(x)t.className='tile v-'+x.view});document.querySelectorAll('.rrow[data-i]').forEach(function(t){var r=allR()[+t.dataset.i];if(r)t.className='rrow v-'+r.view})}
 var _pr=render;render=function(){_pr();paintT()};
 var _pc=crun;crun=function(){_pc();paintT()};
@@ -1105,6 +1313,550 @@ dcalc();
 calc();
 render();
 tab('m');
+
+(function(){
+var fr=null;
+function thm(){var r=document.documentElement;return r.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function sync(){try{if(fr&&fr.contentDocument)fr.contentDocument.documentElement.setAttribute('data-theme',thm())}catch(e){}}
+function show(w){
+ var f=w==='f';
+ document.getElementById('optmain').hidden=f;
+ var box=document.getElementById('futw');box.hidden=!f;
+ document.getElementById('swo').setAttribute('aria-pressed',String(!f));
+ document.getElementById('swf').setAttribute('aria-pressed',String(f));
+ if(f&&!fr){
+  fr=document.createElement('iframe');fr.title='Futures Cockpit';
+  fr.addEventListener('load',sync);
+  fr.srcdoc=document.getElementById('futsrc').textContent.replace(/<\\\/script/g,'</script');
+  box.appendChild(fr);
+ } else if(f)sync();
+ try{localStorage.setItem('area',w)}catch(e){}
+ window.scrollTo(0,0);
+}
+document.getElementById('swo').addEventListener('click',function(){show('o')});
+document.getElementById('swf').addEventListener('click',function(){show('f')});
+document.getElementById('swt').addEventListener('click',function(){document.getElementById('theme').click();sync()});
+document.getElementById('theme').addEventListener('click',function(){setTimeout(sync,0)});
+var a=null;try{a=localStorage.getItem('area')}catch(e){}
+if(a==='f')show('f');
+})();
+</script>
+<script type="text/plain" id="futsrc"><!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Futures Cockpit</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6773;--bd:#dde1e6;--ac:#1f6feb;--ok:#1a7f4b;--bad:#c0392b;--warn:#b7791f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161b;--card:#1b2128;--tx:#e8ecf0;--mu:#9aa5b1;--bd:#2c353f;--ac:#5aa2ff;--ok:#3fb97a;--bad:#ef6a5b;--warn:#e0a84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161b;--card:#1b2128;--tx:#e8ecf0;--mu:#9aa5b1;--bd:#2c353f;--ac:#5aa2ff;--ok:#3fb97a;--bad:#ef6a5b;--warn:#e0a84a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:4px 0 2px}h2{font-size:1.05rem;margin:0 0 8px}
+.sub{color:var(--mu);font-size:.85rem;margin-bottom:12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:1.25rem}.kpi span{color:var(--mu);font-size:.8rem}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--bd);color:var(--mu);margin:0 4px 4px 0}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+ul{padding-left:18px;margin:6px 0}li{margin:3px 0}
+label{display:block;font-size:.85rem;color:var(--mu);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:90px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bd)}
+.chk input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.btn{border:0;background:var(--ac);color:#fff;padding:9px 14px;border-radius:8px;font:inherit;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.status{padding:10px;border-radius:10px;margin-top:10px;font-weight:600}
+.status.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.status.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.status.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.note{font-size:.8rem;color:var(--mu)}
+svg{max-width:100%;height:auto;display:block}.ln{stroke:var(--mu);stroke-width:1;fill:none}.tx{fill:var(--mu);font-size:10px}.up{fill:var(--ok);stroke:var(--ok)}.dn{fill:var(--bad);stroke:var(--bad)}.en{fill:var(--ac);stroke:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}tr.hl td{background:color-mix(in srgb,var(--warn) 18%,transparent);font-weight:600}ol{padding-left:20px}ol li{margin:6px 0}.tl td,.tl th{text-align:left;vertical-align:top}
+:root{--pu:#7c3aed;--te:#0e8f8f;--am:#d97706;--ro:#db2777}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pu:#a78bfa;--te:#2dd4bf;--am:#fbbf24;--ro:#f472b6}}
+:root[data-theme="dark"]{--pu:#a78bfa;--te:#2dd4bf;--am:#fbbf24;--ro:#f472b6}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--bg)),var(--bg) 260px) no-repeat var(--bg)}
+h1{background:linear-gradient(90deg,var(--ac),var(--pu),var(--ro));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+nav button[data-t="plan"]{--c:var(--ac)}nav button[data-t="strat"]{--c:var(--pu)}nav button[data-t="entry"]{--c:var(--te)}nav button[data-t="day"]{--c:var(--am)}nav button[data-t="calc"]{--c:var(--ro)}nav button[data-t="prop"]{--c:var(--ok)}nav button[data-t="notes"]{--c:var(--mu)}
+nav button{border-color:var(--c);color:var(--c)}
+nav button.on{background:var(--c);border-color:var(--c);color:var(--bg);font-weight:600}
+#plan{--c:var(--ac)}#strat{--c:var(--pu)}#entry{--c:var(--te)}#day{--c:var(--am)}#calc{--c:var(--ro)}#prop{--c:var(--ok)}#notes{--c:var(--mu)}
+section .card{border-left:4px solid var(--c)}
+section .card h2{color:var(--c)}
+section ul b,section ol b,section p b{color:var(--c)}
+th{color:var(--c)}
+.tag{color:var(--c);border-color:var(--c)}
+.kpi{border-top:3px solid var(--mu)}
+.kpi:nth-child(1){border-top-color:var(--am)}.kpi:nth-child(1) b{color:var(--am)}
+.kpi:nth-child(2){border-top-color:var(--bad)}.kpi:nth-child(2) b{color:var(--bad)}
+.kpi:nth-child(3){border-top-color:var(--bad)}.kpi:nth-child(3) b{color:var(--bad)}
+.kpi:nth-child(4){border-top-color:var(--ok)}.kpi:nth-child(4) b{color:var(--ok)}
+.kpi:nth-child(5){border-top-color:var(--ok)}.kpi:nth-child(5) b{color:var(--ok)}
+.kpi:nth-child(6){border-top-color:var(--pu)}.kpi:nth-child(6) b{color:var(--pu)}
+input[type=checkbox]{accent-color:var(--c,var(--ac))}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c,var(--ac));border-color:transparent}
+@media (min-width:900px){
+main{max-width:1240px;padding:28px 32px 56px}
+h1{font-size:1.9rem}
+.sub{font-size:.95rem;margin-bottom:16px}
+nav{flex-wrap:wrap;overflow-x:visible;gap:8px;padding:8px 0 16px}
+nav button{padding:9px 18px;font-size:.95rem}
+nav button:hover{filter:brightness(1.12)}
+section.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+section .card{margin-bottom:0;padding:18px}
+#plan.on>.card:first-child{grid-column:1/-1}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#strat.on{grid-template-columns:repeat(3,minmax(0,1fr))}
+#strat.on>.note{grid-column:1/-1}
+#notes.on{grid-template-columns:minmax(0,900px)}
+table{font-size:.95rem}
+}
+@media (min-width:1500px){main{max-width:1440px}}
+.gl{border-bottom:1px dotted var(--mu);cursor:help}
+.gl:hover,.gl:focus-visible{color:var(--ac);outline:none}
+#gl-pop{position:fixed;z-index:100;max-width:min(330px,calc(100vw - 16px));background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:.88rem;line-height:1.45;font-weight:400}
+#gl-pop[hidden]{display:none}
+#gl-pop b{display:block;margin-bottom:4px;color:var(--tx)}
+#gl-pop p{margin:0;color:var(--tx)}
+</style>
+</head>
+<body>
+<main>
+<h1>Futures Cockpit</h1>
+<div class="sub">ES / MES · Prop-Konto · Handelsplan, Strategien und Tages-Check</div>
+<nav id="nav">
+<button data-t="plan" class="on">Handelsplan</button>
+<button data-t="strat">Strategien</button>
+<button data-t="entry">Einstieg</button>
+<button data-t="day">Tages-Cockpit</button>
+<button data-t="calc">Risiko</button>
+<button data-t="prop">Prop-Regeln</button>
+<button data-t="notes">Meine Regeln</button>
+</nav>
+
+<section id="plan" class="on">
+<div class="card"><h2>Kennzahlen</h2>
+<div class="grid">
+<div class="kpi"><b>100 $</b><span>max. Risiko pro Trade</span></div>
+<div class="kpi"><b>250 $</b><span>Tagesverlustlimit</span></div>
+<div class="kpi"><b>750 $</b><span>Wochenverlustlimit</span></div>
+<div class="kpi"><b>250 $</b><span>Tagesziel</span></div>
+<div class="kpi"><b>1.250 $</b><span>Wochenziel</span></div>
+<div class="kpi"><b>3</b><span>Verlusttrades, dann Stopp</span></div>
+</div></div>
+<div class="card"><h2>Ansatz</h2>
+<p>Market Profile und Orderflow. Einstieg bei Reaktion an VAH oder VAL, bestätigt durch Delta und CVD.</p>
+<span class="tag">5-Min-Chart</span><span class="tag">ADX 14 mit DI+/DI−</span><span class="tag">Cumulative Delta</span><span class="tag">Volumenprofil</span><span class="tag warn">ADX-Kriterium noch offen</span>
+<p><b>Volumenprofil:</b> Basis ist das Vortagsprofil (VAH, POC, VAL) als feste Linien, vor der Eröffnung eingezeichnet. Das laufende Tagesprofil dient als Bestätigung: Bleibt der heutige POC in der Mitte, spricht das für Rotation. Wandert er aus der Value Area von gestern heraus, spricht das für Trend. Die Profil-Einstellung (nur Regular Trading Hours oder inklusive Overnight) immer gleich lassen.</p>
+</div>
+<div class="card"><h2>Management</h2>
+<ul>
+<li>Break-even plus 1 Tick: bisher ab +150 $, im Reiter Risiko je Stufe bei der Hälfte des Ziels</li>
+<li>Take Profit an POC bzw. Value Area</li>
+<li>Kein Nachkaufen</li>
+<li>1 Kontrakt, daher keine Teilverkäufe</li>
+</ul></div>
+</section>
+
+<section id="strat">
+<div class="card"><h2>VAH/VAL-Reaktion (Rotation zur Mitte)</h2>
+<span class="tag ok">Kernstrategie</span><span class="tag">Mean Reversion</span>
+<p class="note">Marktumfeld: Preis akzeptiert innerhalb der Value Area, ADX niedrig.</p>
+<ul><li>Preis testet VAH oder VAL und zeigt Ablehnung</li><li>Delta dreht, CVD bestätigt</li><li>Einstieg gegen den Rand, Ziel POC, im Erfolgsfall die Gegenseite</li><li>Stop hinter dem Extrem, Risiko höchstens 100 $</li></ul></div>
+<div class="card"><h2>Ausbruch mit Akzeptanz</h2>
+<span class="tag warn">Entwurf</span><span class="tag">Trend</span>
+<p class="note">Marktumfeld: Preis schließt außerhalb der Value Area und bleibt dort, ADX steigend, DI-Spreizung.</p>
+<ul><li>Kein Gegentrade am Rand, wenn Akzeptanz außerhalb sichtbar ist</li><li>Einstieg erst nach Rücktest des VAH/VAL von außen</li><li>Schwellenwerte für ADX und DI bitte im eigenen Plan festlegen</li></ul></div>
+<div class="card"><h2>Kein Trade</h2>
+<span class="tag">Filter</span>
+<ul><li>Limit des Tages oder der Woche erreicht</li><li>3 Verlusttrades in Folge</li><li>Keine Bestätigung durch Delta und CVD</li><li>Stop würde mehr als 100 $ Risiko bedeuten</li></ul></div>
+<p class="note">Neue Strategien lassen sich als weitere Kacheln ergänzen.</p>
+</section>
+
+<section id="entry">
+<div class="card"><h2>So hängen 15 Min und 5 Min zusammen</h2>
+<ul>
+<li><b>15 Min = Kontext:</b> Wo liegen VAH, POC und VAL von gestern? Ist der Tag Rotation (Preis bleibt in der Value Area, ADX niedrig) oder Trend (Preis akzeptiert außerhalb, ADX steigt)? Hier wird nicht gehandelt, nur entschieden, ob und wo du auf ein Setup wartest.</li>
+<li><b>5 Min = Einstieg:</b> Erst wenn der Preis an einer markierten Linie ankommt, schaust du auf die 5-Min-Kerzen und den Footprint.</li>
+<li><b>Widersprechen sich beide</b> (z. B. 15 Min zeigt Trend nach unten, 5 Min zeigt Long am VAL), ist das kein A-Setup. Dann kein Trade oder nur 50 $ Risiko.</li>
+</ul>
+<p class="note">ADX unter etwa 20 bis 25 gilt häufig als Rotation. Deinen Schwellenwert legst du selbst fest.</p></div>
+
+<div class="card"><h2>Volumenprofil: POC, VAH und VAL</h2>
+<p>Das Volumenprofil zeigt, wie viel Volumen auf jedem Preis gehandelt wurde, als waagrechte Balken statt über die Zeit. Daraus kommen die Linien, die du in allen Beispielen siehst.</p>
+<svg viewBox="0 0 360 220" role="img" aria-label="Schematisches Volumenprofil mit POC, Value Area, VAH und VAL">
+<rect style="fill:var(--mu);opacity:.4" x="60" y="20" width="18" height="14"/>
+<rect style="fill:var(--mu);opacity:.4" x="60" y="36" width="30" height="14"/>
+<rect style="fill:var(--ac);opacity:.5" x="60" y="52" width="70" height="14"/>
+<rect style="fill:var(--ac);opacity:.5" x="60" y="68" width="95" height="14"/>
+<rect style="fill:var(--ac);opacity:.5" x="60" y="84" width="130" height="14"/>
+<rect style="fill:var(--ac)" x="60" y="100" width="170" height="14"/>
+<rect style="fill:var(--ac);opacity:.5" x="60" y="116" width="140" height="14"/>
+<rect style="fill:var(--ac);opacity:.5" x="60" y="132" width="100" height="14"/>
+<rect style="fill:var(--ac);opacity:.5" x="60" y="148" width="75" height="14"/>
+<rect style="fill:var(--mu);opacity:.4" x="60" y="164" width="40" height="14"/>
+<rect style="fill:var(--mu);opacity:.4" x="60" y="180" width="16" height="14"/>
+<line class="ln" x1="40" x2="340" y1="52" y2="52" stroke-dasharray="4 3"/><text class="tx" x="8" y="55">VAH</text>
+<line class="ln" x1="40" x2="340" y1="107" y2="107" stroke-dasharray="4 3"/><text class="tx" x="8" y="110">POC</text>
+<line class="ln" x1="40" x2="340" y1="162" y2="162" stroke-dasharray="4 3"/><text class="tx" x="8" y="165">VAL</text>
+<text class="tx" x="245" y="84">Value Area</text><text class="tx" x="245" y="96">ca. 70 % Volumen</text>
+<text class="tx" x="60" y="210">Volumen →</text>
+</svg>
+<ul>
+<li><b>POC (Point of Control):</b> der Preis mit dem meisten Volumen. Er wirkt oft wie ein Magnet.</li>
+<li><b>Value Area:</b> der Bereich um den POC, in dem etwa 70 % des Volumens lag. Oben ist das <b>VAH</b>, unten das <b>VAL</b>.</li>
+<li><b>HVN (viel Volumen):</b> Hier bleibt der Preis gern hängen, es wird akzeptiert. Typisch für Rotation.</li>
+<li><b>LVN (wenig Volumen):</b> Dünne Zone. Der Preis läuft schnell durch oder wird hart abgelehnt.</li>
+</ul>
+<p><b>So nutzt du es:</b></p>
+<ol>
+<li>Zeichne VAH, POC und VAL des Vortags als Linien ein (z. B. mit einem Volume-Profile-Indikator wie Session Volume, Value Area auf 70 %).</li>
+<li><b>Rotation:</b> Der Preis ist in der Value Area. Ablehnung an VAH oder VAL, Ziel POC.</li>
+<li><b>Trend:</b> Der Preis ist außerhalb. Dünne Zonen darüber sind Beschleunigung. Als Ziel dient die nächste dicke Zone (HVN) oder der POC des Vortags. Das kann deine Zielregel für Trendtrades sein.</li>
+</ol>
+<p class="note">Schematisches Beispiel, keine echten Marktdaten.</p></div>
+
+<div class="card"><h2>Beispiel 15 Min: Rotation oder Trend?</h2>
+<p><b>Rotationstag:</b> Der Preis pendelt zwischen VAL und VAH, jede Kante wird abgelehnt.</p>
+<svg viewBox="0 0 400 230" role="img" aria-label="Schematisches 15-Minuten-Chart: Preis pendelt zwischen VAL und VAH">
+<line class="ln" x1="40" x2="350" y1="30" y2="30" stroke-dasharray="4 3"/><text class="tx" x="8" y="33">VAH</text>
+<line class="ln" x1="40" x2="350" y1="80" y2="80" stroke-dasharray="4 3"/><text class="tx" x="8" y="83">POC</text>
+<line class="ln" x1="40" x2="350" y1="130" y2="130" stroke-dasharray="4 3"/><text class="tx" x="8" y="133">VAL</text>
+<line class="dn" x1="60" x2="60" y1="32" y2="95"/><rect class="dn" x="53" y="38" width="14" height="50"/>
+<line class="dn" x1="90" x2="90" y1="80" y2="132"/><rect class="dn" x="83" y="86" width="14" height="38"/>
+<line class="up" x1="120" x2="120" y1="105" y2="134"/><rect class="up" x="113" y="112" width="14" height="16"/>
+<line class="up" x1="150" x2="150" y1="70" y2="120"/><rect class="up" x="143" y="78" width="14" height="36"/>
+<line class="up" x1="180" x2="180" y1="28" y2="85"/><rect class="up" x="173" y="36" width="14" height="44"/>
+<line class="dn" x1="210" x2="210" y1="30" y2="70"/><rect class="dn" x="203" y="38" width="14" height="28"/>
+<line class="dn" x1="240" x2="240" y1="60" y2="108"/><rect class="dn" x="233" y="66" width="14" height="34"/>
+<line class="dn" x1="270" x2="270" y1="90" y2="133"/><rect class="dn" x="263" y="96" width="14" height="30"/>
+<text class="tx" x="285" y="126">Long-Zone</text><text class="tx" x="285" y="40">Short-Zone</text>
+<line class="ln" x1="40" x2="350" y1="200" y2="200"/><text class="tx" x="8" y="203">Delta</text>
+<rect class="dn" x="53" y="200" width="14" height="20"/><rect class="dn" x="83" y="200" width="14" height="25"/><rect class="up" x="113" y="190" width="14" height="10"/><rect class="up" x="143" y="182" width="14" height="18"/><rect class="up" x="173" y="195" width="14" height="5"/><rect class="dn" x="203" y="200" width="14" height="22"/><rect class="dn" x="233" y="200" width="14" height="15"/><rect class="dn" x="263" y="200" width="14" height="18"/>
+<text class="tx" x="40" y="228">Delta dreht am VAL ins Plus, am VAH ins Minus</text>
+<polygon style="fill:var(--ac);opacity:.35" points="398,20 389,20 382,30 376,40 370,50 364,60 358,70 354,80 358,90 364,100 370,110 376,120 382,130 389,140 398,140"/>
+<line class="ln" x1="350" x2="398" y1="30" y2="30" stroke-dasharray="4 3"/><line class="ln" x1="350" x2="398" y1="80" y2="80" stroke-dasharray="4 3"/><line class="ln" x1="350" x2="398" y1="130" y2="130" stroke-dasharray="4 3"/>
+<text class="tx" x="362" y="12">Profil</text>
+</svg>
+<p class="note">ADX niedrig, Preis bleibt in der Value Area. Auf 5 Min wartest du an VAL oder VAH auf Ablehnung und Bestätigung.</p>
+<p><b>Trendtag:</b> Der Preis schließt über dem VAH und bleibt dort. Das VAH wird zur Unterstützung.</p>
+<svg viewBox="0 0 400 230" role="img" aria-label="Schematisches 15-Minuten-Chart: Ausbruch über das VAH mit Rücktest">
+<line class="ln" x1="40" x2="350" y1="60" y2="60" stroke-dasharray="4 3"/><text class="tx" x="8" y="63">VAH</text>
+<line class="ln" x1="40" x2="350" y1="100" y2="100" stroke-dasharray="4 3"/><text class="tx" x="8" y="103">POC</text>
+<line class="ln" x1="40" x2="350" y1="140" y2="140" stroke-dasharray="4 3"/><text class="tx" x="8" y="143">VAL</text>
+<line class="up" x1="60" x2="60" y1="95" y2="135"/><rect class="up" x="53" y="100" width="14" height="30"/>
+<line class="up" x1="90" x2="90" y1="80" y2="112"/><rect class="up" x="83" y="85" width="14" height="23"/>
+<line class="up" x1="120" x2="120" y1="52" y2="92"/><rect class="up" x="113" y="56" width="14" height="32"/>
+<line class="up" x1="150" x2="150" y1="30" y2="65"/><rect class="up" x="143" y="35" width="14" height="25"/>
+<line class="up" x1="180" x2="180" y1="18" y2="45"/><rect class="up" x="173" y="22" width="14" height="18"/>
+<line class="dn" x1="210" x2="210" y1="22" y2="62"/><rect class="dn" x="203" y="28" width="14" height="30"/>
+<line class="up" x1="240" x2="240" y1="25" y2="62"/><rect class="up" x="233" y="30" width="14" height="28"/>
+<line class="up" x1="270" x2="270" y1="8" y2="35"/><rect class="up" x="263" y="12" width="14" height="20"/>
+<circle class="en" cx="254" cy="30" r="3"/><text class="tx" x="285" y="36">Rücktest</text><text class="tx" x="285" y="75">kein Short</text>
+<line class="ln" x1="40" x2="350" y1="200" y2="200"/><text class="tx" x="8" y="203">Delta</text>
+<rect class="up" x="53" y="190" width="14" height="10"/><rect class="up" x="83" y="186" width="14" height="14"/><rect class="up" x="113" y="178" width="14" height="22"/><rect class="up" x="143" y="180" width="14" height="20"/><rect class="up" x="173" y="184" width="14" height="16"/><rect class="dn" x="203" y="200" width="14" height="8"/><rect class="up" x="233" y="182" width="14" height="18"/><rect class="up" x="263" y="178" width="14" height="22"/>
+<text class="tx" x="40" y="228">Delta bleibt positiv, Rücksetzer nur kurz im Minus</text>
+<polygon style="fill:var(--ac);opacity:.35" points="398,40 392,40 386,50 378,60 371,70 364,80 358,90 354,100 358,110 364,120 371,130 378,140 386,150 392,160 398,160"/>
+<line class="ln" x1="350" x2="398" y1="60" y2="60" stroke-dasharray="4 3"/><line class="ln" x1="350" x2="398" y1="100" y2="100" stroke-dasharray="4 3"/><line class="ln" x1="350" x2="398" y1="140" y2="140" stroke-dasharray="4 3"/>
+<text class="tx" x="362" y="32">Profil</text>
+</svg>
+<p class="note">ADX steigt, DI+ über DI−. Kein Gegentrade am VAH. Auf 5 Min wartest du auf den Rücktest von oben mit Bestätigung im Footprint.</p>
+<table class="tl">
+<tr><th></th><th>Rotation</th><th>Trend</th></tr>
+<tr><td>ADX</td><td>niedrig oder flach</td><td>steigend, DI-Spreizung</td></tr>
+<tr><td>Preis</td><td>pendelt in der Value Area</td><td>schließt außerhalb und bleibt dort</td></tr>
+<tr><td>Plan</td><td>Ablehnung am Rand, Ziel POC</td><td>kein Gegentrade, Rücktest abwarten</td></tr>
+</table>
+<p><b>Vor der Eröffnung (15 Min):</b></p>
+<ol>
+<li>VAH, POC und VAL von gestern einzeichnen und Alarme an die Linien setzen.</li>
+<li>Eröffnet der Preis in der Value Area, ist Rotation wahrscheinlicher. Eröffnet er außerhalb und bleibt dort, ist Trend wahrscheinlicher.</li>
+<li>Die ersten 2 bis 4 Kerzen (30 bis 60 Minuten) abwarten, ADX und DI prüfen, dann den Tagesplan festlegen.</li>
+</ol>
+<p class="note">Faustregel nach Market Profile: Taucht der Preis nach einer Eröffnung außerhalb in die Value Area ein und akzeptiert dort, läuft er häufig bis zur anderen Seite. Das ist keine Garantie.</p></div>
+
+<div class="card"><h2>Beispiel Kerzenchart: Long am VAL (5 Min)</h2>
+<svg viewBox="0 0 400 278" role="img" aria-label="Schematisches 5-Minuten-Chart: Preis fällt unter das VAL, schließt zurück darüber, Einstieg, Stop unter dem Tief, Ziel am POC">
+<line class="ln" x1="40" x2="350" y1="30" y2="30" stroke-dasharray="4 3"/><text class="tx" x="8" y="33">VAH</text>
+<line class="ln" x1="40" x2="350" y1="90" y2="90" stroke-dasharray="4 3"/><text class="tx" x="8" y="93">POC</text>
+<line class="ln" x1="40" x2="350" y1="150" y2="150" stroke-dasharray="4 3"/><text class="tx" x="8" y="153">VAL</text>
+<line class="dn" x1="170" x2="350" y1="192" y2="192" stroke-dasharray="2 3"/><text class="tx" x="300" y="206">Stop</text>
+<line class="dn" x1="100" x2="100" y1="70" y2="105"/><rect class="dn" x="93" y="75" width="14" height="25"/>
+<line class="dn" x1="128" x2="128" y1="95" y2="130"/><rect class="dn" x="121" y="100" width="14" height="25"/>
+<line class="dn" x1="156" x2="156" y1="120" y2="153"/><rect class="dn" x="149" y="125" width="14" height="22"/>
+<line class="dn" x1="184" x2="184" y1="135" y2="185"/><rect class="dn" x="177" y="140" width="14" height="12"/>
+<line class="up" x1="212" x2="212" y1="128" y2="175"/><rect class="up" x="205" y="135" width="14" height="30"/>
+<line class="up" x1="240" x2="240" y1="100" y2="140"/><rect class="up" x="233" y="108" width="14" height="30"/>
+<circle class="en" cx="226" cy="135" r="3"/><text class="tx" x="262" y="139">Einstieg</text>
+<text class="tx" x="262" y="84">Ziel POC</text>
+<line class="ln" x1="40" x2="350" y1="232" y2="232"/><text class="tx" x="8" y="235">Delta</text>
+<rect class="dn" x="93" y="232" width="14" height="18"/><rect class="dn" x="121" y="232" width="14" height="22"/><rect class="dn" x="149" y="232" width="14" height="28"/><rect class="dn" x="177" y="232" width="14" height="30"/><rect class="up" x="205" y="208" width="14" height="24"/><rect class="up" x="233" y="214" width="14" height="18"/>
+<text class="tx" x="40" y="274">Delta bleibt negativ, kippt mit dem Einstieg ins Plus</text>
+<polygon style="fill:var(--ac);opacity:.35" points="398,10 394,10 390,20 384,30 378,40 371,50 365,60 360,70 356,80 354,90 356,100 360,110 365,120 371,130 378,140 384,150 390,160 394,170 398,170"/>
+<line class="ln" x1="350" x2="398" y1="30" y2="30" stroke-dasharray="4 3"/><line class="ln" x1="350" x2="398" y1="90" y2="90" stroke-dasharray="4 3"/><line class="ln" x1="350" x2="398" y1="150" y2="150" stroke-dasharray="4 3"/>
+<text class="tx" x="362" y="8">Profil</text>
+</svg>
+<ol>
+<li>Mehrere rote Kerzen laufen zum VAL. Hier noch nicht kaufen.</li>
+<li>Eine Kerze sticht mit langem Docht unter das VAL und wird abgelehnt.</li>
+<li>Die nächste Kerze schließt wieder über dem VAL. Das ist der Einstieg, nicht der Docht.</li>
+<li>Stop unter dem Tief des Dochts, Ziel am POC.</li>
+</ol>
+<p class="note">Schematische Darstellung, keine echten Marktdaten. Short am VAH funktioniert spiegelverkehrt.</p></div>
+
+<div class="card"><h2>Delta und CVD verständlich erklärt</h2>
+<ul>
+<li><b>Delta</b> = Marktkäufe (Ask) minus Marktverkäufe (Bid), pro Kerze oder pro Preisstufe. Positiv heißt: Käufer sind aggressiver. Negativ heißt: Verkäufer sind aggressiver.</li>
+<li><b>CVD (Cumulative Delta)</b> = die laufende Summe aller Deltas. Sie zeigt, wer über den Tag die Oberhand hat, auch wenn der Preis gerade etwas anderes macht.</li>
+</ul>
+<p><b>So liest du es:</b></p>
+<ol>
+<li><b>Bestätigung:</b> Der Preis steigt und das Delta ist positiv, die CVD steigt mit. Die Bewegung ist echt.</li>
+<li><b>Divergenz:</b> Der Preis macht ein neues Tief, die CVD aber nicht. Die Verkäufer werden schwächer. Das ist deine Bestätigung für ein Long am VAL. Spiegelverkehrt: neues Hoch ohne neues CVD-Hoch ist ein Short am VAH.</li>
+<li><b>Absorption:</b> Das Delta ist stark negativ, aber der Preis fällt nicht weiter. Jemand nimmt alles ab.</li>
+<li><b>Trend:</b> Preis und CVD laufen gemeinsam in eine Richtung, Rücksetzer haben nur kleines Gegen-Delta.</li>
+</ol>
+<svg viewBox="0 0 360 170" role="img" aria-label="Schematische Divergenz: Preis macht ein tieferes Tief, die CVD ein höheres Tief">
+<polyline points="40,15 80,50 110,35 150,70 190,50 240,80" style="fill:none;stroke:var(--tx);stroke-width:2"/>
+<polyline points="40,105 80,135 110,120 150,155 190,135 240,145" style="fill:none;stroke:var(--ac);stroke-width:2"/>
+<circle class="dn" cx="150" cy="70" r="3"/><circle class="dn" cx="240" cy="80" r="3"/>
+<circle class="up" cx="150" cy="155" r="3"/><circle class="up" cx="240" cy="145" r="3"/>
+<text class="tx" x="255" y="84">Preis: tieferes Tief</text>
+<text class="tx" x="255" y="149">CVD: höheres Tief</text>
+<text class="tx" x="8" y="12">Preis</text><text class="tx" x="8" y="102">CVD</text>
+</svg>
+<p><b>Häufige Fehler:</b> Delta ohne Preislevel handeln (immer erst VAL, VAH oder Pullback-Zone, dann Delta prüfen). Delta-Zahlen verschiedener Tage direkt vergleichen. Vergleiche lieber mit den Werten der letzten Kerzen am selben Tag.</p>
+<p class="note">Schematisches Beispiel, keine echten Marktdaten.</p></div>
+
+<div class="card"><h2>Beispiel Footprint: Absorption am Tief</h2>
+<p>Der Footprint zeigt je Preisstufe links die Marktverkäufe (Bid) und rechts die Marktäufe (Ask). Das Tief der Ablehnungskerze könnte so aussehen:</p>
+<table>
+<tr><th>Preis</th><th>Bid (Verkäufer)</th><th>Ask (Käufer)</th></tr>
+<tr><td>VAL + 0,75</td><td>20</td><td>34</td></tr>
+<tr><td>VAL + 0,50</td><td>31</td><td>40</td></tr>
+<tr><td>VAL + 0,25</td><td>55</td><td>38</td></tr>
+<tr><td>VAL</td><td>120</td><td>47</td></tr>
+<tr class="hl"><td>VAL − 0,25</td><td>210</td><td>52</td></tr>
+<tr class="hl"><td>VAL − 0,50 (Tief)</td><td>290</td><td>9</td></tr>
+</table>
+<p class="note">Beispielwerte. Delta dieser Kerze: −506.</p>
+<ul>
+<li><b>Absorption:</b> Sehr viele Verkäufe (290 am Tief), aber der Preis fällt nicht weiter. Jemand nimmt alles ab. Das ist das Signal, dass Verkäufer am VAL nicht mehr durchkommen.</li>
+<li><b>Delta und CVD:</b> Das Delta der Kerze ist stark negativ, aber die CVD macht kein neues Tief (Divergenz). Im nächsten Fenster dreht das Delta positiv.</li>
+<li><b>Imbalance:</b> Steht auf einer Stufe das Mehrfache (oft ab 3 : 1) auf einer Seite, wird das farbig markiert. Imbalances auf der Ask-Seite nach der Ablehnung bestätigen Käufer.</li>
+<li><b>Unfinished Auction:</b> Steht am Tief auf der Ask-Seite fast nichts (hier 9), ist die Auktion oft nicht fertig, der Preis kommt gern noch einmal dorthin zurück. Dann den Stop nicht zu knapp setzen.</li>
+</ul></div>
+
+<div class="card"><h2>Beispiel Trend außerhalb von VAL und VAH (5 Min)</h2>
+<p>Läuft der Preis weit über das VAH (oder unter das VAL), gibt es keinen Rand mehr, an dem er abgelehnt wird. Du steigst dann im Pullback in Trendrichtung ein, nicht am Hoch.</p>
+<svg viewBox="0 0 400 274" role="img" aria-label="Schematisches 5-Minuten-Chart: Trend über dem VAH, Pullback, Einstieg, Stop unter dem Pullback-Tief">
+<line class="ln" x1="40" x2="350" y1="170" y2="170" stroke-dasharray="4 3"/><text class="tx" x="8" y="173">VAH</text>
+<line class="up" x1="50" x2="50" y1="150" y2="185"/><rect class="up" x="43" y="155" width="14" height="25"/>
+<line class="up" x1="78" x2="78" y1="120" y2="160"/><rect class="up" x="71" y="125" width="14" height="30"/>
+<line class="up" x1="106" x2="106" y1="95" y2="130"/><rect class="up" x="99" y="100" width="14" height="25"/>
+<line class="dn" x1="134" x2="134" y1="96" y2="122"/><rect class="dn" x="127" y="100" width="14" height="18"/>
+<line class="dn" x1="162" x2="162" y1="105" y2="138"/><rect class="dn" x="155" y="110" width="14" height="20"/>
+<line class="up" x1="190" x2="190" y1="115" y2="140"/><rect class="up" x="183" y="120" width="14" height="12"/>
+<line class="up" x1="218" x2="218" y1="92" y2="125"/><rect class="up" x="211" y="97" width="14" height="23"/>
+<line class="up" x1="246" x2="246" y1="70" y2="102"/><rect class="up" x="239" y="74" width="14" height="24"/>
+<line class="up" x1="274" x2="274" y1="52" y2="80"/><rect class="up" x="267" y="56" width="14" height="20"/>
+<line class="dn" x1="150" x2="350" y1="148" y2="148" stroke-dasharray="2 3"/><text class="tx" x="305" y="162">Stop</text>
+<circle class="en" cx="232" cy="97" r="3"/><text class="tx" x="292" y="100">Einstieg</text>
+<text class="tx" x="292" y="50">Ziel / Trailing</text>
+<text class="tx" x="120" y="150">Pullback</text>
+<line class="ln" x1="40" x2="350" y1="222" y2="222"/><text class="tx" x="8" y="225">Delta</text>
+<rect class="up" x="43" y="202" width="14" height="20"/><rect class="up" x="71" y="198" width="14" height="24"/><rect class="up" x="99" y="200" width="14" height="22"/><rect class="dn" x="127" y="222" width="14" height="10"/><rect class="dn" x="155" y="222" width="14" height="12"/><rect class="up" x="183" y="214" width="14" height="8"/><rect class="up" x="211" y="202" width="14" height="20"/><rect class="up" x="239" y="198" width="14" height="24"/><rect class="up" x="267" y="196" width="14" height="26"/>
+<text class="tx" x="40" y="268">Delta bleibt im Pullback klein, springt beim Einstieg ins Plus</text>
+<polygon style="fill:var(--ac);opacity:.35" points="398,120 395,120 393,130 390,140 387,150 383,160 378,170 371,180 364,190 398,190"/>
+<line class="ln" x1="350" x2="398" y1="170" y2="170" stroke-dasharray="4 3"/>
+<text class="tx" x="362" y="112">Profil</text><text class="tx" x="362" y="203">↓ POC</text>
+</svg>
+<ol>
+<li><b>Trend erkennen:</b> ADX steigt über deinen Schwellenwert, DI+ liegt über DI−, der Preis steht klar über dem VAH.</li>
+<li><b>Nicht das Hoch jagen:</b> Warte auf einen flachen Pullback (kein Rückfall über etwa die Hälfte der letzten Bewegung).</li>
+<li><b>Footprint im Pullback:</b> Verkäufer kommen am Pullback-Tief nicht durch (viele Bid-Volumen, Preis fällt nicht weiter, Absorption). Beim Wiederanstieg stapeln sich Ask-Imbalances.</li>
+<li><b>Einstieg:</b> Schluss der 5-Min-Kerze, wenn Delta positiv ist und die CVD ein neues Hoch macht.</li>
+<li><b>Stop:</b> unter dem Pullback-Tief plus ein paar Ticks. Das Risiko liegt bei 50 bis 100 $, siehe Reiter Risiko.</li>
+</ol>
+<p><b>Ziel:</b> Der POC liegt weit weg und passt hier nicht. Üblich sind das nächste Swing-Hoch, ein festes Verhältnis von etwa 1,5 : 1 oder ein Trailing-Stop unter jedem höheren Tief. Mit 1 Kontrakt MES ist ein Teilverkauf nicht möglich, also wähle eine der drei Varianten.</p>
+<p><b>Kein Einstieg, wenn</b> der Pullback tief ist, der ADX abflacht oder das Delta im Wiederanstieg negativ bleibt. Dann ist der Trend vermutlich vorbei.</p>
+<p class="note">Unter dem VAL gilt alles spiegelverkehrt: Short im Pullback nach oben mit Bid-Imbalances. Schematisches Beispiel, keine echten Marktdaten. Dein Plan nennt als Ziel den POC bzw. die Value Area. Für Trendtrades brauchst du eine eigene Zielregel, die du in den Handelsplan aufnehmen solltest.</p></div>
+
+<div class="card"><h2>Einstiegs-Checkliste (Long am VAL)</h2>
+<ol>
+<li>15 Min: Rotationstag, ADX niedrig oder flach, Preis kommt in die Value Area zurück.</li>
+<li>Laufendes Profil: Der heutige POC bleibt in der Mitte (Rotation) oder wandert aus der Value Area des Vortags heraus (Trend).</li>
+<li>Preis erreicht das VAL und taucht kurz darunter, Ablehnung im Footprint (Absorption).</li>
+<li>Delta dreht, CVD macht kein neues Tief.</li>
+<li>Einstieg erst nach Schluss der 5-Min-Kerze über dem VAL, nicht in die fallende Kerze hinein.</li>
+<li>Stop unter dem Tief plus ein paar Ticks, Ziel POC. Risiko 50 bis 100 $, siehe Reiter Risiko.</li>
+</ol>
+<p><b>Kein Einstieg, wenn</b> die Kerze klar unter dem VAL schließt, das Delta weiter negativ bleibt oder der ADX steigt und DI− dominiert. Das ist dann ein Ausbruch, keine Rotation.</p>
+<p><b>Häufige Fehler:</b> zu früh in die Bewegung kaufen, ohne Bestätigung einsteigen, den Stop zu weit setzen, um „durchzuhalten“.</p>
+<p class="note">Pro Setup ein Auslöser (Ablehnung am VAL/VAH) und eine Bestätigung (Delta/CVD), nicht alle Indikatoren auf einmal.</p></div>
+</section>
+
+<section id="day">
+<div class="card"><h2>Vor dem Handel</h2>
+<div id="pre"></div></div>
+<div class="card"><h2>Tagesstand</h2>
+<label for="pnl">Tages-P&amp;L ($)</label><input id="pnl" type="number" inputmode="decimal" placeholder="0">
+<label for="wk">Wochen-P&amp;L inkl. heute ($)</label><input id="wk" type="number" inputmode="decimal" placeholder="0">
+<label for="loss">Verlusttrades heute</label><input id="loss" type="number" inputmode="numeric" min="0" placeholder="0">
+<label for="tr">Trades heute</label><input id="tr" type="number" inputmode="numeric" min="0" placeholder="0">
+<label for="mx">Max. Trades pro Tag</label><input id="mx" type="number" inputmode="numeric" min="1" placeholder="4">
+<div id="st"></div>
+<button class="btn alt" id="rst">Tag zurücksetzen</button></div>
+</section>
+
+<section id="calc">
+<div class="card"><h2>Positionsgröße und Stop</h2>
+<label for="ins">Kontrakt</label>
+<select id="ins"><option value="1.25">MES (1,25 $ pro Tick)</option><option value="12.5">ES (12,50 $ pro Tick)</option></select>
+<label for="tk">Stop in Ticks</label><input id="tk" type="number" inputmode="numeric" min="1" value="40">
+<div id="rs" class="status ok"></div>
+<p class="note">1 Tick = 0,25 Punkte. Das Risiko pro Trade ist auf 100 $ begrenzt, Gebühren und Slippage kommen dazu.</p></div>
+<div class="card"><h2>Risikostufen mit Ziel</h2>
+<label for="rr">Verhältnis Ziel : Risiko</label><input id="rr" type="number" inputmode="decimal" step="0.1" min="0.5" value="1.5">
+<div id="tiers"></div>
+<p class="note">Werte für 1 Kontrakt. Break-even-Punkt bei der Hälfte des Ziels.</p></div>
+</section>
+
+<section id="prop">
+<div class="card"><h2>Limits deiner Prop-Firma</h2>
+<p class="note">Trage die Werte aus den Regeln deiner Firma ein. Die Seite rechnet nur mit deinen Eingaben. Maßgeblich sind immer die Regeln der Firma.</p>
+<label for="p_start">Startkapital ($)</label><input id="p_start" type="number" inputmode="decimal">
+<label for="p_dd">Trailing Drawdown ($)</label><input id="p_dd" type="number" inputmode="decimal">
+<label class="chk"><input id="p_lock" type="checkbox"><span>Drawdown-Grenze stoppt beim Startkapital</span></label>
+<label for="p_dl">Daily Loss Limit der Firma ($, 0 = keins)</label><input id="p_dl" type="number" inputmode="decimal">
+<label for="p_pt">Profit Target ($)</label><input id="p_pt" type="number" inputmode="decimal">
+<label for="p_cons">Konsistenzregel: bester Tag höchstens (% vom Gesamtgewinn, 0 = keine)</label><input id="p_cons" type="number" inputmode="decimal"></div>
+<div class="card"><h2>Aktueller Stand</h2>
+<label for="p_bal">Kontostand ($)</label><input id="p_bal" type="number" inputmode="decimal">
+<label for="p_hwm">Höchststand des Kontos ($)</label><input id="p_hwm" type="number" inputmode="decimal">
+<label for="p_gain">Gesamtgewinn seit Start ($)</label><input id="p_gain" type="number" inputmode="decimal">
+<label for="p_best">Bester Tag bisher ($)</label><input id="p_best" type="number" inputmode="decimal">
+<div id="p_out"></div>
+<p class="note">Das Daily Loss Limit nutzt das Tages-P&amp;L aus dem Tages-Cockpit.</p></div>
+</section>
+
+<section id="notes">
+<div class="card"><h2>Meine Regeln</h2>
+<label for="nt">Eigene Notizen, nur in diesem Browser gespeichert</label>
+<textarea id="nt" placeholder="z. B. ADX-Kriterium, Tageszeiten, Nachbesprechung"></textarea></div>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function dl(k){try{localStorage.removeItem(k)}catch(e){}}
+var tabs=document.querySelectorAll("nav button");
+tabs.forEach(function(b){b.onclick=function(){
+tabs.forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+document.querySelectorAll("section").forEach(function(s){s.classList.remove("on")});
+$(b.dataset.t).classList.add("on");}});
+var items=["Tageslimit 250 $ und Wochenlimit 750 $ im Kopf","Wichtige Termine und Nachrichten geprüft","VAH, POC und VAL des Vortagsprofils eingezeichnet, Alarme gesetzt","Marktumfeld bestimmt (Rotation oder Trend)","Stop so gewählt, dass das Risiko höchstens 100 $ beträgt"];
+var pre=$("pre"),saved={};
+try{saved=JSON.parse(ld("chk")||"{}")}catch(e){}
+items.forEach(function(t,i){var d=document.createElement("label");d.className="chk";
+var c=document.createElement("input");c.type="checkbox";c.checked=!!saved[i];
+c.onchange=function(){saved[i]=c.checked;sv("chk",JSON.stringify(saved))};
+var s=document.createElement("span");s.textContent=t;d.appendChild(c);d.appendChild(s);pre.appendChild(d)});
+function num(i){var v=parseFloat($(i).value);return isNaN(v)?0:v}
+function upd(){
+var p=num("pnl"),w=num("wk"),l=num("loss"),t=num("tr"),mx=num("mx")||4,m=[],c="ok";
+if(p<=-250){m.push("Tagesverlustlimit erreicht. Handel beenden.");c="bad"}
+if(w<=-750){m.push("Wochenverlustlimit erreicht. Diese Woche Schluss.");c="bad"}
+if(l>=3){m.push("3 Verlusttrades. Handel beenden.");c="bad"}
+if(t>=mx){m.push("Max. Trades erreicht ("+t+" von "+mx+"). Handel beenden.");c="bad"}
+if(p>=250){m.push("Tagesziel erreicht. Es spricht nichts für weitere Trades.");if(c!=="bad")c="warn"}
+if(w>=1250){m.push("Wochenziel erreicht.");if(c!=="bad")c="warn"}
+if(!m.length)m.push("Im Rahmen. Noch "+(250+p).toFixed(0)+" $ bis zum Tagesverlustlimit.");
+$("st").innerHTML="";var d=document.createElement("div");d.className="status "+c;d.textContent=m.join(" ");$("st").appendChild(d);
+sv("day",JSON.stringify({p:$("pnl").value,w:$("wk").value,l:$("loss").value,t:$("tr").value,x:$("mx").value}))}
+try{var s=JSON.parse(ld("day")||"{}");$("pnl").value=s.p||"";$("wk").value=s.w||"";$("loss").value=s.l||"";$("tr").value=s.t||"";$("mx").value=s.x||""}catch(e){}
+["pnl","wk","loss","tr","mx"].forEach(function(i){$(i).oninput=upd});upd();
+$("rst").onclick=function(){$("pnl").value="";$("loss").value="";$("tr").value="";saved={};sv("chk","{}");
+pre.querySelectorAll("input").forEach(function(c){c.checked=false});upd()};
+function calc(){var v=parseFloat($("ins").value),t=num("tk"),r=v*t,e=$("rs");
+var max=Math.floor(100/(v*Math.max(t,1)));
+e.className="status "+(r<=100?"ok":"bad");
+e.textContent="Risiko pro Kontrakt: "+r.toFixed(2).replace(".",",")+" $. "+(max>=1?"Zulässig bis "+max+" Kontrakt(e).":"Über 100 $, Stop enger setzen.")}
+function tiers(){var v=parseFloat($("ins").value),rr=num("rr")||1.5,h="";
+[50,70,100].forEach(function(r){var st=Math.round(r/v),tg=r*rr,tt=Math.round(tg/v);
+h+='<div class="chk"><span><b>'+r+' $ Risiko</b>: Stop '+st+' Ticks ('+(st/4)+' Punkte), Ziel '+Math.round(tg)+' $ ('+tt+' Ticks), Break-even ab +'+Math.round(tg/2)+' $</span></div>'});
+$("tiers").innerHTML=h}
+$("ins").onchange=function(){calc();tiers()};$("tk").oninput=calc;$("rr").oninput=tiers;calc();tiers();
+var pf=["p_start","p_dd","p_dl","p_pt","p_cons","p_bal","p_hwm","p_gain","p_best"];
+function pcalc(){var o=$("p_out");o.innerHTML="";
+function add(c,t){var d=document.createElement("div");d.className="status "+c;d.textContent=t;o.appendChild(d)}
+function f(x){return x.toLocaleString("de-DE",{maximumFractionDigits:0})+" $"}
+var st=num("p_start"),dd=num("p_dd"),dl=num("p_dl"),pt=num("p_pt"),cs=num("p_cons"),bal=num("p_bal"),hwm=num("p_hwm"),gn=num("p_gain"),bs=num("p_best"),n=0;
+if(dd>0&&bal>0){n++;var lim=(hwm||bal)-dd;if($("p_lock").checked&&st>0)lim=Math.min(lim,st);var ab=bal-lim;
+add(ab<=0?"bad":(ab<500?"warn":"ok"),"Abstand zur Drawdown-Grenze ("+f(lim)+"): "+f(ab)+(ab<=0?". Grenze erreicht.":ab<500?". Weniger als zwei Tagesverlustlimits des Plans, Risiko pro Trade senken.":"."))}
+if(dl>0){n++;var rest=dl+num("pnl");add(rest<=0?"bad":(rest<250?"warn":"ok"),"Daily Loss der Firma: noch "+f(rest)+" heute."+(dl<=250?" Dein Plan-Limit (250 $) liegt nicht unter dem Firmenlimit.":" Dein Plan-Limit (250 $) greift vorher."))}
+if(pt>0){n++;add("ok","Profit Target: "+f(gn)+" von "+f(pt)+" ("+Math.round(gn/pt*100)+" %).")}
+if(cs>0&&gn>0){n++;var q=bs/gn*100;add(q>cs?"bad":(q>cs*0.8?"warn":"ok"),"Konsistenz: bester Tag = "+Math.round(q)+" % vom Gesamtgewinn (Grenze "+cs+" %).")}
+if(!n)add("ok","Trage Limits und Stand ein, dann erscheint hier die Auswertung.")}
+var ps={};try{ps=JSON.parse(ld("prop")||"{}")}catch(e){}
+pf.forEach(function(i){$(i).value=ps[i]||"";$(i).oninput=function(){ps[i]=$(i).value;sv("prop",JSON.stringify(ps));pcalc()}});
+$("p_lock").checked=!!ps.lock;$("p_lock").onchange=function(){ps.lock=$("p_lock").checked;sv("prop",JSON.stringify(ps));pcalc()};
+$("pnl").addEventListener("input",pcalc);pcalc();
+$("nt").value=ld("notes")||"";$("nt").oninput=function(){sv("notes",$("nt").value)};
+(function(){var G=[];function g(t,a,b){G.push([[].concat(t),a,b])}
+g('ADX','ADX','Average Directional Index: misst die Stärke eines Trends, nicht die Richtung. Über ca. 25 gilt ein Trend als stark, unter ca. 20 läuft der Markt eher seitwärts.');
+g(['DI+','DI−','DI-','DI'],'DI+ und DI−','Richtungsindikatoren zum ADX. DI+ über DI− spricht für Aufwärtsdruck, DI− über DI+ für Abwärtsdruck.');
+g('POC','POC (Point of Control)','Der Preis, bei dem im Volumenprofil das meiste Volumen gehandelt wurde. Wirkt oft wie ein Magnet und als Unterstützung oder Widerstand.');
+g('VAH','VAH (Value Area High)','Der obere Rand der Value Area.');
+g('VAL','VAL (Value Area Low)','Der untere Rand der Value Area.');
+g('Value Area','Value Area','Der Preisbereich, in dem rund 70 % des Volumens gehandelt wurden. Preise darin gelten als fair, ein Ausbruch daraus als Signal.');
+g('Volumenprofil','Volumenprofil','Zeigt, wie viel Volumen bei welchem Preis gehandelt wurde, nicht zu welcher Zeit.');
+g('HVN','HVN (High Volume Node)','Preisbereich mit viel Volumen. Der Kurs bleibt dort oft hängen.');
+g('LVN','LVN (Low Volume Node)','Preisbereich mit wenig Volumen. Der Kurs läuft meist schnell hindurch.');
+g('Tick','Tick','Die kleinste Preisbewegung. Beim MES sind es 0,25 Punkte, also 1,25 $.');
+g(['Kontrakt','Kontrakte'],'Kontrakt','Eine Future-Einheit. Beim MES sind es 5 $ je Indexpunkt, beim ES 50 $.');
+g('MES','MES','Micro E-mini S&P 500 Future: 5 $ je Punkt, 1,25 $ je Tick.');
+g('ES','ES','E-mini S&P 500 Future: 50 $ je Punkt, 12,50 $ je Tick.');
+g('Daily Loss','Daily Loss','Das tägliche Verlustlimit der Prop-Firma. Wird es erreicht, ist das Konto für den Tag gesperrt oder die Evaluation scheitert.');
+g('Trailing Drawdown','Trailing Drawdown','Eine Verlustgrenze, die mit dem Höchststand deines Kontos mitwandert und nur nach oben geht.');
+g('Drawdown','Drawdown','Der Rückgang des Kontos vom bisherigen Höchststand.');
+g('Profit Target','Profit Target','Das Gewinnziel, das du in der Evaluation erreichen musst.');
+g(['Konsistenzregel','Konsistenz'],'Konsistenzregel','Viele Prop-Firmen erlauben nicht, dass ein einzelner Tag mehr als einen bestimmten Anteil des Gesamtgewinns ausmacht.');
+g('Break-even','Break-even','Den Stopp auf den Einstiegskurs nachziehen, sodass der Trade ohne Verlust endet.');
+g('Take Profit','Take Profit','Vorab festgelegtes Gewinnziel, bei dem du die Position schließt.');
+g('Slippage','Slippage','Die Abweichung zwischen gewünschtem und tatsächlichem Ausführungspreis.');
+g(['Prop-Firma','Prop-Konto','Prop-Regeln'],'Prop-Trading','Eine Prop-Firma stellt Handelskapital gegen eine Evaluation bereit. Es gelten feste Regeln wie Drawdown und Daily Loss.');
+g('Trailing-Stop','Trailing-Stop','Ein Stopp, der dem Kurs in Gewinnrichtung folgt.');
+g('Risiko pro Trade','Risiko pro Trade','Der Betrag, den du bei einem Trade höchstens verlieren willst, bis zum Stopp.');
+g('Stop','Stop','Der Kurs, bei dem du die Position mit Verlust schließt.');
+var map={},ps=[];G.forEach(function(e){e[0].forEach(function(t){map[t]=e;ps.push(t)})});ps.sort(function(a,b){return b.length-a.length});
+var B='A-Za-z0-9_äöüÄÖÜß',re=new RegExp('(?<![' + B + '])(' + ps.map(function(s){return s.replace(/[+.()]/g,function(c){return String.fromCharCode(92)+c})}).join('|') + ')(?![' + B + '])','g');
+var SK={BUTTON:1,INPUT:1,TEXTAREA:1,SELECT:1,SCRIPT:1,STYLE:1,SVG:1,TEXT:1,H1:1,H2:1,H3:1,H4:1,OPTION:1};
+function ok(n){for(var p=n.parentNode;p&&p!==document.body;p=p.parentNode){if(p.nodeType!==1)continue;if(SK[p.tagName.toUpperCase()]||(p.classList&&p.classList.contains('gl'))||p.id==='gl-pop')return false}return true}
+function proc(n){var t=n.nodeValue;if(!t||t.length<2||!ok(n))return;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;var f=document.createDocumentFragment(),i=0,m,s;while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));s=document.createElement('span');s.className='gl';s.tabIndex=0;s.setAttribute('role','button');s.dataset.k=m[1];s.textContent=m[1];f.appendChild(s);i=m.index+m[0].length}if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}
+function wrap(r){if(r.nodeType===3){proc(r);return}var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null),a=[],n;while((n=w.nextNode()))a.push(n);a.forEach(proc)}
+var pop=document.createElement('div');pop.id='gl-pop';pop.hidden=true;document.body.appendChild(pop);
+function show(el){var e=map[el.dataset.k];if(!e)return;pop.textContent='';var b=document.createElement('b'),p=document.createElement('p');b.textContent=e[1];p.textContent=e[2];pop.appendChild(b);pop.appendChild(p);pop.hidden=false;pop._el=el;var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=Math.min(Math.max(8,r.left),window.innerWidth-w-8),y=r.bottom+8;if(y+h>window.innerHeight-8)y=Math.max(8,r.top-h-8);pop.style.left=x+'px';pop.style.top=y+'px'}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.gl');if(t){e.preventDefault();e.stopPropagation();if(!pop.hidden&&pop._el===t)pop.hidden=true;else show(t);return}if(!e.target.closest('#gl-pop'))pop.hidden=true},true);
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gl')){e.preventDefault();show(e.target)}if(e.key==='Escape')pop.hidden=true});
+window.addEventListener('scroll',function(){pop.hidden=true},true);window.addEventListener('resize',function(){pop.hidden=true});
+var q=[],sched=false;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)q.push(n)})});if(!sched){sched=true;requestAnimationFrame(function(){sched=false;q.splice(0).forEach(function(n){if(n.isConnected)wrap(n)})})}}).observe(document.body,{childList:true,subtree:true});
+wrap(document.body)})();
+<\/script>
+</body>
+</html>
 </script>
 </body>
 </html>
+
+</body></html>
