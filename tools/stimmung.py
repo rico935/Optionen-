@@ -153,6 +153,65 @@ def stooq(sym):
         raise ValueError("keine Daten")
     return mkq(float(rows[-1]["Close"]), float(rows[-1]["Close"]) - float(rows[-2]["Close"]))
 
+
+import re
+
+def tv_search(text, kinds=("index", "indices")):
+    """Fragt TradingView nach dem echten Symbolnamen, z. B. MMFI -> INDEX:MMFI."""
+    url = "https://symbol-search.tradingview.com/symbol_search/v3/?text=%s&hl=0&lang=en&domain=production" % urllib.request.quote(text)
+    j = get(url, {"Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"})
+    out = []
+    for r in j.get("symbols", []):
+        sym = re.sub("<[^>]+>", "", r.get("symbol", ""))
+        if sym.upper() != text.upper():
+            continue
+        ex = r.get("prefix") or r.get("exchange") or ""
+        out.append("%s:%s" % (ex, sym))
+    return out
+
+def tv_scan_any(tickers, cols=("close", "change_abs")):
+    """Probiert mehrere TradingView-Märkte durch, gibt {ticker: [werte]} zurück."""
+    res = {}
+    for market in ("global", "america", "cfd", "forex"):
+        try:
+            j = post("https://scanner.tradingview.com/%s/scan" % market,
+                     {"symbols": {"tickers": list(tickers)}, "columns": list(cols)})
+        except Exception as e:
+            print("TradingView", market, "fehlgeschlagen:", e, file=sys.stderr)
+            continue
+        for row in j.get("data", []):
+            d = row.get("d") or []
+            if d and d[0] is not None and row["s"] not in res:
+                res[row["s"]] = d
+        if len(res) >= len(tickers):
+            break
+    return res
+
+def find_tv(names):
+    """names: {schlüssel: suchbegriff} -> {schlüssel: (kurs, abs-änderung)}"""
+    out = {}
+    for key, name in names.items():
+        cands = []
+        try:
+            cands = tv_search(name)
+        except Exception as e:
+            print("TradingView-Suche", name, "fehlgeschlagen:", e, file=sys.stderr)
+        cands += ["CBOE:" + name, "TVC:" + name, "INDEX:" + name, "SP:" + name]
+        seen = []
+        for c in cands:
+            if c not in seen:
+                seen.append(c)
+        got = tv_scan_any(seen)
+        for c in seen:
+            if c in got:
+                d = got[c]
+                out[key] = (float(d[0]), float(d[1] or 0) if len(d) > 1 else 0.0)
+                print("TradingView", name, "=", c, d)
+                break
+        else:
+            print("TradingView", name, "nicht gefunden, versucht:", seen, file=sys.stderr)
+    return out
+
 def quotes():
     out = {}
     # 1) TradingView, eine Abfrage für alles
@@ -164,6 +223,15 @@ def quotes():
         print("TradingView-Kurse:", len(out), "von", len(TV))
     except Exception as e:
         print("TradingView-Kurse fehlgeschlagen:", e, file=sys.stderr)
+    # 1b) Fehlende Symbole bei TradingView suchen
+    miss = {cid: TV[cid].split(":")[1] for cid in TV if cid not in out}
+    if miss:
+        try:
+            f = find_tv({cid: n for cid, n in miss.items()})
+            for cid, (pr, ch) in f.items():
+                out[cid] = mkq(pr, ch)
+        except Exception as e:
+            print("TradingView-Suche fehlgeschlagen:", e, file=sys.stderr)
     # 2) Stooq für Fehlendes
     for cid, sym in STQ.items():
         if cid in out:
@@ -183,22 +251,22 @@ def quotes():
 
 def mmfi():
     try:
-        j = post("https://scanner.tradingview.com/global/scan",
-                 {"symbols": {"tickers": ["INDEX:MMFI", "SP:MMFI", "AMEX:MMFI"]}, "columns": ["close"]})
-        for row in j.get("data", []):
-            v = num((row.get("d") or [None])[0], 1)
-            if v is not None and 0 <= v <= 100:
-                return v
+        f = find_tv({"mmfi": "MMFI"})
+        if "mmfi" in f and 0 <= f["mmfi"][0] <= 100:
+            return round(f["mmfi"][0], 1)
     except Exception as e:
-        print("MMFI-Sammelabfrage fehlgeschlagen:", e, file=sys.stderr)
-    for sym in ("INDEX:MMFI", "INDEX:S5FI", "AMEX:MMFI"):
-        try:
-            j = get("https://scanner.tradingview.com/symbol?symbol=%s&fields=close&no_404=true" % urllib.request.quote(sym, safe=""))
-            v = num(j.get("close"), 1)
-            if v is not None and 0 <= v <= 100:
-                return v
-        except Exception as e:
-            print("MMFI", sym, "fehlgeschlagen:", e, file=sys.stderr)
+        print("MMFI fehlgeschlagen:", e, file=sys.stderr)
+    # Ersatz: eoddata-Seite
+    try:
+        req = urllib.request.Request("https://eoddata.com/stockquote/INDEX/MMFI.htm", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode("utf-8", "replace")
+        txt = re.sub(r"<[^>]+>", " ", html)
+        m = re.search(r"Close[^0-9\-]{0,40}(\d{1,3}\.\d{1,2})", txt)
+        if m and 0 <= float(m.group(1)) <= 100:
+            return round(float(m.group(1)), 1)
+    except Exception as e:
+        print("MMFI eoddata fehlgeschlagen:", e, file=sys.stderr)
     return None
 
 if __name__ == "__main__":
