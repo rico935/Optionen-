@@ -1,16 +1,16 @@
 {
- "date": "2026-12-12 08:14 UTC",
- "fg": 24.0,
- "fg_rating": "extreme fear",
+ "date": "2026-12-14 14:09 UTC",
+ "fg": 28.0,
+ "fg_rating": "fear",
  "fg_prev": 24.0,
- "fg_week": 34.0,
- "fg_month": 36.0,
- "pc": 0.87,
- "pc_rating": "extreme fear",
- "btc": 47404.3,
- "btc_pct": 2.17,
+ "fg_week": 31.0,
+ "fg_month": 37.0,
+ "pc": 0.8,
+ "pc_rating": "fear",
+ "btc": 46942.4,
+ "btc_pct": -1.95,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-12 08:14 UTC",
+ "btc_date": "2026-12-14 14:09 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -62,15 +62,15 @@
   },
   "13455763@CBOE": {
    "last": {
-    "price": 23.25,
+    "price": 23.33,
     "ts": 0
    },
    "change": {
-    "change": -2.98,
-    "change_pct": -11.36
+    "change": 0.08,
+    "change_pct": 0.34
    },
    "prior_close": {
-    "price": 26.23
+    "price": 23.25
    },
    "top-status": {
     "status": "DELAYED"
@@ -78,15 +78,15 @@
   },
   "825711@EUREX": {
    "last": {
-    "price": 25315.6,
+    "price": 25445.61,
     "ts": 0
    },
    "change": {
-    "change": -289.45,
-    "change_pct": -1.13
+    "change": 130.01,
+    "change_pct": 0.51
    },
    "prior_close": {
-    "price": 25605.05
+    "price": 25315.6
    },
    "top-status": {
     "status": "DELAYED"
@@ -158,15 +158,15 @@
   },
   "416921@CBOE": {
    "last": {
-    "price": 48.97,
+    "price": 48.69,
     "ts": 0
    },
    "change": {
-    "change": -0.14,
-    "change_pct": -0.29
+    "change": -0.28,
+    "change_pct": -0.57
    },
    "prior_close": {
-    "price": 49.11
+    "price": 48.97
    },
    "top-status": {
     "status": "DELAYED"
@@ -190,15 +190,15 @@
   },
   "4356500@EUREX": {
    "last": {
-    "price": 6075.44,
+    "price": 6096.71,
     "ts": 0
    },
    "change": {
-    "change": -45.53,
-    "change_pct": -0.74
+    "change": 21.27,
+    "change_pct": 0.35
    },
    "prior_close": {
-    "price": 6120.97
+    "price": 6075.44
    },
    "top-status": {
     "status": "DELAYED"
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2026-12-12 08:14 UTC",
+ "qdate": "2026-12-14 14:09 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
