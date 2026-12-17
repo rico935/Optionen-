@@ -1,16 +1,16 @@
 {
- "date": "2026-12-17 05:54 UTC",
- "fg": 23.0,
- "fg_rating": "extreme fear",
- "fg_prev": 22.0,
- "fg_week": 28.0,
- "fg_month": 31.0,
- "pc": 0.91,
- "pc_rating": "extreme fear",
- "btc": 45044.5,
- "btc_pct": 0.65,
+ "date": "2026-12-17 13:08 UTC",
+ "fg": 26.0,
+ "fg_rating": "fear",
+ "fg_prev": 23.0,
+ "fg_week": 24.0,
+ "fg_month": 26.0,
+ "pc": 0.82,
+ "pc_rating": "fear",
+ "btc": 45533.2,
+ "btc_pct": 3.41,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-17 05:54 UTC",
+ "btc_date": "2026-12-17 13:08 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -62,15 +62,15 @@
   },
   "13455763@CBOE": {
    "last": {
-    "price": 23.77,
+    "price": 21.92,
     "ts": 0
    },
    "change": {
-    "change": -1.63,
-    "change_pct": -6.42
+    "change": -1.85,
+    "change_pct": -7.78
    },
    "prior_close": {
-    "price": 25.4
+    "price": 23.77
    },
    "top-status": {
     "status": "DELAYED"
@@ -78,15 +78,15 @@
   },
   "825711@EUREX": {
    "last": {
-    "price": 24823.37,
+    "price": 25117.77,
     "ts": 0
    },
    "change": {
-    "change": -318.4,
-    "change_pct": -1.27
+    "change": 294.4,
+    "change_pct": 1.19
    },
    "prior_close": {
-    "price": 25141.77
+    "price": 24823.37
    },
    "top-status": {
     "status": "DELAYED"
@@ -158,12 +158,12 @@
   },
   "416921@CBOE": {
    "last": {
-    "price": 49.31,
+    "price": 49.57,
     "ts": 0
    },
    "change": {
-    "change": 0.28,
-    "change_pct": 0.57
+    "change": 0.54,
+    "change_pct": 1.1
    },
    "prior_close": {
     "price": 49.03
@@ -190,15 +190,15 @@
   },
   "4356500@EUREX": {
    "last": {
-    "price": 5948.73,
+    "price": 6035.59,
     "ts": 0
    },
    "change": {
-    "change": -59.58,
-    "change_pct": -0.99
+    "change": 86.86,
+    "change_pct": 1.46
    },
    "prior_close": {
-    "price": 6008.31
+    "price": 5948.73
    },
    "top-status": {
     "status": "DELAYED"
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2026-12-17 05:54 UTC",
+ "qdate": "2026-12-17 13:08 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
