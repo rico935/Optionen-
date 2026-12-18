@@ -1,16 +1,16 @@
 {
- "date": "2026-12-17 23:38 UTC",
+ "date": "2026-12-18 05:26 UTC",
  "fg": 32.0,
  "fg_rating": "fear",
- "fg_prev": 23.0,
- "fg_week": 24.0,
- "fg_month": 26.0,
+ "fg_prev": 32.0,
+ "fg_week": 28.0,
+ "fg_month": 30.0,
  "pc": 0.88,
  "pc_rating": "extreme fear",
- "btc": 44782.4,
- "btc_pct": 1.98,
+ "btc": 44533.8,
+ "btc_pct": -1.21,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-17 23:38 UTC",
+ "btc_date": "2026-12-18 05:26 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -158,15 +158,15 @@
   },
   "416921@CBOE": {
    "last": {
-    "price": 49.89,
+    "price": 49.79,
     "ts": 0
    },
    "change": {
-    "change": 0.86,
-    "change_pct": 1.75
+    "change": -0.1,
+    "change_pct": -0.2
    },
    "prior_close": {
-    "price": 49.03
+    "price": 49.89
    },
    "top-status": {
     "status": "DELAYED"
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2026-12-17 23:38 UTC",
+ "qdate": "2026-12-18 05:26 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
