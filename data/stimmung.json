@@ -1,25 +1,25 @@
 {
- "date": "2026-12-21 15:26 UTC",
+ "date": "2026-12-21 23:02 UTC",
  "fg": 40.0,
  "fg_rating": "fear",
  "fg_prev": 39.0,
  "fg_week": 26.0,
  "fg_month": 19.0,
  "pc": 0.8,
- "pc_rating": "neutral",
- "btc": 45071.2,
- "btc_pct": -2.67,
+ "pc_rating": "fear",
+ "btc": 45044.8,
+ "btc_pct": -2.14,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-21 15:26 UTC",
+ "btc_date": "2026-12-21 23:02 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
-    "price": 7335.83,
+    "price": 7349.16,
     "ts": 0
    },
    "change": {
-    "change": 34.5,
-    "change_pct": 0.47
+    "change": 47.83,
+    "change_pct": 0.66
    },
    "prior_close": {
     "price": 7301.33
@@ -30,12 +30,12 @@
   },
   "320227571@SMART": {
    "last": {
-    "price": 674.02,
+    "price": 677.99,
     "ts": 0
    },
    "change": {
-    "change": -3.88,
-    "change_pct": -0.57
+    "change": 0.09,
+    "change_pct": 0.01
    },
    "prior_close": {
     "price": 677.9
@@ -46,12 +46,12 @@
   },
   "9579970@SMART": {
    "last": {
-    "price": 265.995,
+    "price": 267.59,
     "ts": 0
    },
    "change": {
-    "change": -0.815,
-    "change_pct": -0.31
+    "change": 0.78,
+    "change_pct": 0.29
    },
    "prior_close": {
     "price": 266.81
@@ -62,12 +62,12 @@
   },
   "13455763@CBOE": {
    "last": {
-    "price": 17.77,
+    "price": 17.0,
     "ts": 0
    },
    "change": {
-    "change": 0.38,
-    "change_pct": 2.19
+    "change": -0.39,
+    "change_pct": -2.24
    },
    "prior_close": {
     "price": 17.39
@@ -78,12 +78,12 @@
   },
   "825711@EUREX": {
    "last": {
-    "price": 25718.38,
+    "price": 25786.97,
     "ts": 0
    },
    "change": {
-    "change": 253.5,
-    "change_pct": 1.0
+    "change": 322.09,
+    "change_pct": 1.26
    },
    "prior_close": {
     "price": 25464.88
@@ -94,12 +94,12 @@
   },
   "51529211@SMART": {
    "last": {
-    "price": 331.63,
+    "price": 331.29,
     "ts": 0
    },
    "change": {
-    "change": -2.36,
-    "change_pct": -0.71
+    "change": -2.7,
+    "change_pct": -0.81
    },
    "prior_close": {
     "price": 333.99
@@ -110,12 +110,12 @@
   },
   "39039301@SMART": {
    "last": {
-    "price": 37.93,
+    "price": 37.9,
     "ts": 0
    },
    "change": {
-    "change": -0.58,
-    "change_pct": -1.51
+    "change": -0.61,
+    "change_pct": -1.58
    },
    "prior_close": {
     "price": 38.51
@@ -126,12 +126,12 @@
   },
   "418893644@SMART": {
    "last": {
-    "price": 138.26,
+    "price": 137.94,
     "ts": 0
    },
    "change": {
-    "change": 1.64,
-    "change_pct": 1.2
+    "change": 1.32,
+    "change_pct": 0.97
    },
    "prior_close": {
     "price": 136.62
@@ -142,12 +142,12 @@
   },
   "319355766@SMART": {
    "last": {
-    "price": 29.665,
+    "price": 29.69,
     "ts": 0
    },
    "change": {
-    "change": -0.825,
-    "change_pct": -2.71
+    "change": -0.8,
+    "change_pct": -2.62
    },
    "prior_close": {
     "price": 30.49
@@ -158,12 +158,12 @@
   },
   "416921@CBOE": {
    "last": {
-    "price": 50.24,
+    "price": 50.16,
     "ts": 0
    },
    "change": {
-    "change": 0.39,
-    "change_pct": 0.78
+    "change": 0.31,
+    "change_pct": 0.62
    },
    "prior_close": {
     "price": 49.85
@@ -174,12 +174,12 @@
   },
   "73128548@SMART": {
    "last": {
-    "price": 496.05,
+    "price": 497.38,
     "ts": 0
    },
    "change": {
-    "change": 0.71,
-    "change_pct": 0.14
+    "change": 2.04,
+    "change_pct": 0.41
    },
    "prior_close": {
     "price": 495.34
@@ -190,12 +190,12 @@
   },
   "4356500@EUREX": {
    "last": {
-    "price": 6149.26,
+    "price": 6160.27,
     "ts": 0
    },
    "change": {
-    "change": 28.66,
-    "change_pct": 0.47
+    "change": 39.67,
+    "change_pct": 0.65
    },
    "prior_close": {
     "price": 6120.6
@@ -206,12 +206,12 @@
   },
   "677037673@SMART": {
    "last": {
-    "price": 25.495,
+    "price": 25.27,
     "ts": 0
    },
    "change": {
-    "change": -0.325,
-    "change_pct": -1.26
+    "change": -0.55,
+    "change_pct": -2.13
    },
    "prior_close": {
     "price": 25.82
@@ -222,15 +222,15 @@
   },
   "105068053@CBOE": {
    "last": {
-    "price": 87.58,
+    "price": 87.38,
     "ts": 0
    },
    "change": {
-    "change": -5.41,
-    "change_pct": -5.82
+    "change": -0.2,
+    "change_pct": -0.23
    },
    "prior_close": {
-    "price": 92.99
+    "price": 87.58
    },
    "top-status": {
     "status": "DELAYED"
@@ -238,15 +238,15 @@
   },
   "322592334@CBOE": {
    "last": {
-    "price": 14.29,
+    "price": 14.83,
     "ts": 0
    },
    "change": {
-    "change": -5.19,
-    "change_pct": -26.64
+    "change": 0.54,
+    "change_pct": 3.78
    },
    "prior_close": {
-    "price": 19.48
+    "price": 14.29
    },
    "top-status": {
     "status": "DELAYED"
@@ -254,22 +254,22 @@
   },
   "47511905@CBOE": {
    "last": {
-    "price": 20.29,
+    "price": 19.89,
     "ts": 0
    },
    "change": {
-    "change": -1.72,
-    "change_pct": -7.81
+    "change": -0.4,
+    "change_pct": -1.97
    },
    "prior_close": {
-    "price": 22.01
+    "price": 20.29
    },
    "top-status": {
     "status": "DELAYED"
    }
   }
  },
- "qdate": "2026-12-21 15:26 UTC",
+ "qdate": "2026-12-21 23:02 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
@@ -337,7 +337,7 @@
   ],
   [
    "2026-12-21",
-   36.87
+   36.89
   ]
  ]
 }
