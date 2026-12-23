@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22 21:28 UTC",
+ "date": "2026-12-23 02:22 UTC",
  "fg": 44.0,
  "fg_rating": "fear",
  "fg_prev": 40.0,
@@ -7,10 +7,10 @@
  "fg_month": 19.0,
  "pc": 0.77,
  "pc_rating": "greed",
- "btc": 47741.0,
- "btc_pct": 6.51,
+ "btc": 46923.2,
+ "btc_pct": 3.86,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-22 21:28 UTC",
+ "btc_date": "2026-12-23 02:22 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -62,12 +62,12 @@
   },
   "13455763@CBOE": {
    "last": {
-    "price": 17.38,
+    "price": 17.35,
     "ts": 0
    },
    "change": {
-    "change": 0.38,
-    "change_pct": 2.24
+    "change": 0.35,
+    "change_pct": 2.06
    },
    "prior_close": {
     "price": 17.0
@@ -158,7 +158,7 @@
   },
   "416921@CBOE": {
    "last": {
-    "price": 50.2,
+    "price": 50.24,
     "ts": 0
    },
    "change": {
@@ -166,7 +166,7 @@
     "change_pct": 0.08
    },
    "prior_close": {
-    "price": 50.16
+    "price": 50.2
    },
    "top-status": {
     "status": "DELAYED"
@@ -222,15 +222,15 @@
   },
   "105068053@CBOE": {
    "last": {
-    "price": 87.38,
+    "price": 87.35,
     "ts": 0
    },
    "change": {
-    "change": -0.2,
-    "change_pct": -0.23
+    "change": -0.03,
+    "change_pct": -0.03
    },
    "prior_close": {
-    "price": 87.58
+    "price": 87.38
    },
    "top-status": {
     "status": "DELAYED"
@@ -238,15 +238,15 @@
   },
   "322592334@CBOE": {
    "last": {
-    "price": 14.83,
+    "price": 15.0,
     "ts": 0
    },
    "change": {
-    "change": 0.54,
-    "change_pct": 3.78
+    "change": 0.17,
+    "change_pct": 1.15
    },
    "prior_close": {
-    "price": 14.29
+    "price": 14.83
    },
    "top-status": {
     "status": "DELAYED"
@@ -254,22 +254,22 @@
   },
   "47511905@CBOE": {
    "last": {
-    "price": 19.89,
+    "price": 20.13,
     "ts": 0
    },
    "change": {
-    "change": -0.4,
-    "change_pct": -1.97
+    "change": 0.24,
+    "change_pct": 1.21
    },
    "prior_close": {
-    "price": 20.29
+    "price": 19.89
    },
    "top-status": {
     "status": "DELAYED"
    }
   }
  },
- "qdate": "2026-12-22 21:29 UTC",
+ "qdate": "2026-12-23 02:22 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
@@ -338,6 +338,10 @@
   [
    "2026-12-21",
    36.89
+  ],
+  [
+   "2026-12-22",
+   36.51
   ]
  ]
 }
