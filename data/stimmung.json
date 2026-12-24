@@ -1,16 +1,16 @@
 {
- "date": "2026-12-24 00:23 UTC",
+ "date": "2026-12-24 08:53 UTC",
  "fg": 49.0,
  "fg_rating": "neutral",
- "fg_prev": 44.0,
- "fg_week": 28.0,
- "fg_month": 15.0,
+ "fg_prev": 49.0,
+ "fg_week": 37.0,
+ "fg_month": 11.0,
  "pc": 0.75,
  "pc_rating": "greed",
- "btc": 47050.4,
- "btc_pct": -1.28,
+ "btc": 48057.2,
+ "btc_pct": 1.67,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-24 00:23 UTC",
+ "btc_date": "2026-12-24 08:53 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -62,15 +62,15 @@
   },
   "13455763@CBOE": {
    "last": {
-    "price": 15.68,
+    "price": 15.6,
     "ts": 0
    },
    "change": {
-    "change": -1.67,
-    "change_pct": -9.63
+    "change": -0.08,
+    "change_pct": -0.51
    },
    "prior_close": {
-    "price": 17.35
+    "price": 15.68
    },
    "top-status": {
     "status": "DELAYED"
@@ -190,15 +190,15 @@
   },
   "4356500@EUREX": {
    "last": {
-    "price": 6241.51,
+    "price": 6257.91,
     "ts": 0
    },
    "change": {
-    "change": 68.47,
-    "change_pct": 1.11
+    "change": 16.4,
+    "change_pct": 0.26
    },
    "prior_close": {
-    "price": 6173.04
+    "price": 6241.51
    },
    "top-status": {
     "status": "DELAYED"
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2026-12-24 00:23 UTC",
+ "qdate": "2026-12-24 08:53 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
@@ -345,7 +345,7 @@
   ],
   [
    "2026-12-23",
-   37.69
+   37.7
   ]
  ]
 }
