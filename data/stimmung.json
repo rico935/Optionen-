@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25 06:02 UTC",
+ "date": "2026-12-25 13:49 UTC",
  "fg": 54.0,
  "fg_rating": "neutral",
  "fg_prev": 49.0,
@@ -7,10 +7,10 @@
  "fg_month": 11.0,
  "pc": 0.69,
  "pc_rating": "extreme greed",
- "btc": 49728.2,
- "btc_pct": 4.3,
+ "btc": 49811.9,
+ "btc_pct": 2.44,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-25 06:02 UTC",
+ "btc_date": "2026-12-25 13:49 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2026-12-25 06:02 UTC",
+ "qdate": "2026-12-25 13:49 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
