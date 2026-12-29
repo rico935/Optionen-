@@ -1,16 +1,16 @@
 {
- "date": "2026-12-29 02:58 UTC",
+ "date": "2026-12-29 12:35 UTC",
  "fg": 52.0,
  "fg_rating": "neutral",
- "fg_prev": 54.0,
- "fg_week": 43.0,
+ "fg_prev": 52.0,
+ "fg_week": 49.0,
  "fg_month": 29.0,
  "pc": 0.71,
  "pc_rating": "extreme greed",
- "btc": 48844.5,
- "btc_pct": 0.62,
+ "btc": 48354.1,
+ "btc_pct": 0.19,
  "btc_src": "Bitunix",
- "btc_date": "2026-12-29 02:58 UTC",
+ "btc_date": "2026-12-29 12:35 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -62,15 +62,15 @@
   },
   "13455763@CBOE": {
    "last": {
-    "price": 15.43,
+    "price": 16.0,
     "ts": 0
    },
    "change": {
-    "change": 0.61,
-    "change_pct": 4.12
+    "change": 0.57,
+    "change_pct": 3.69
    },
    "prior_close": {
-    "price": 14.82
+    "price": 15.43
    },
    "top-status": {
     "status": "DELAYED"
@@ -78,15 +78,15 @@
   },
   "825711@EUREX": {
    "last": {
-    "price": 26454.58,
+    "price": 26455.13,
     "ts": 0
    },
    "change": {
-    "change": 148.96,
-    "change_pct": 0.57
+    "change": 0.55,
+    "change_pct": 0.0
    },
    "prior_close": {
-    "price": 26305.62
+    "price": 26454.58
    },
    "top-status": {
     "status": "DELAYED"
@@ -158,12 +158,12 @@
   },
   "416921@CBOE": {
    "last": {
-    "price": 50.52,
+    "price": 50.89,
     "ts": 0
    },
    "change": {
-    "change": 0.26,
-    "change_pct": 0.52
+    "change": 0.63,
+    "change_pct": 1.25
    },
    "prior_close": {
     "price": 50.26
@@ -190,15 +190,15 @@
   },
   "4356500@EUREX": {
    "last": {
-    "price": 6290.64,
+    "price": 6294.5,
     "ts": 0
    },
    "change": {
-    "change": 33.44,
-    "change_pct": 0.53
+    "change": 3.86,
+    "change_pct": 0.06
    },
    "prior_close": {
-    "price": 6257.2
+    "price": 6290.64
    },
    "top-status": {
     "status": "DELAYED"
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2026-12-29 02:58 UTC",
+ "qdate": "2026-12-29 12:35 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
