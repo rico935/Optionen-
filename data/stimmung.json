@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01 06:57 UTC",
+ "date": "2027-01-01 16:43 UTC",
  "fg": 41.0,
  "fg_rating": "fear",
  "fg_prev": 41.0,
@@ -7,10 +7,10 @@
  "fg_month": 32.0,
  "pc": 0.79,
  "pc_rating": "neutral",
- "btc": 49351.2,
- "btc_pct": -3.3,
+ "btc": 49065.8,
+ "btc_pct": -0.23,
  "btc_src": "Bitunix",
- "btc_date": "2027-01-01 06:57 UTC",
+ "btc_date": "2027-01-01 16:43 UTC",
  "q": {
   "416904@CBOE": {
    "last": {
@@ -269,7 +269,7 @@
    }
   }
  },
- "qdate": "2027-01-01 06:57 UTC",
+ "qdate": "2027-01-01 16:43 UTC",
  "mmfi_hist": [
   [
    "2026-11-25",
